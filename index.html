@@ -1,0 +1,2274 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XIDN CHATS — Aliansi Bintang Kegelapan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --crimson: #dc2626;
+            --blood: #7f1d1d;
+            --abyss: #050505;
+            --obsidian: #0d0a0b;
+        }
+        body {
+            background-color: var(--abyss);
+            color: #f3f4f6;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            user-select: none;
+        }
+        .font-gothic { font-family: 'Cinzel', serif; }
+        .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: #080808; }
+        ::-webkit-scrollbar-thumb { background: #7f1d1d; border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: #dc2626; }
+
+        /* Blood Glow & Animations */
+        .crimson-glow {
+            box-shadow: 0 0 25px rgba(220, 38, 38, 0.25), inset 0 0 12px rgba(127, 29, 29, 0.3);
+        }
+        .crimson-text-glow {
+            text-shadow: 0 0 12px rgba(220, 38, 38, 0.8), 0 0 28px rgba(153, 27, 27, 0.6);
+        }
+        @keyframes pulseCrimson {
+            0%, 100% { box-shadow: 0 0 15px rgba(220, 38, 38, 0.35); border-color: rgba(220, 38, 38, 0.6); }
+            50% { box-shadow: 0 0 30px rgba(220, 38, 38, 0.75); border-color: rgba(248, 113, 113, 0.95); }
+        }
+        .animate-crimson-pulse { animation: pulseCrimson 3s infinite ease-in-out; }
+
+        /* Aura Borders */
+        .aura-crimson { box-shadow: 0 0 14px rgba(220, 38, 38, 0.85); border-color: #ef4444 !important; }
+        .aura-violet { box-shadow: 0 0 14px rgba(147, 51, 234, 0.85); border-color: #a855f7 !important; }
+        .aura-emerald { box-shadow: 0 0 14px rgba(16, 185, 129, 0.85); border-color: #34d399 !important; }
+        .aura-gold { box-shadow: 0 0 16px rgba(245, 158, 11, 0.9); border-color: #fbbf24 !important; }
+
+        @keyframes floatEmber {
+            0% { transform: translateY(100vh) scale(0.4); opacity: 0; }
+            30% { opacity: 0.85; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+        .ember {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: radial-gradient(circle, #ff4d4d 0%, #990000 70%, transparent 100%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatEmber linear infinite;
+        }
+
+        /* Spinners */
+        @keyframes spinRitual {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes spinReverse {
+            0% { transform: rotate(360deg); }
+            100% { transform: rotate(0deg); }
+        }
+        .ritual-ring-outer { animation: spinRitual 2.4s linear infinite; }
+        .ritual-ring-inner { animation: spinReverse 1.6s linear infinite; }
+
+        /* Voice Wave Bars */
+        @keyframes waveBounce {
+            0%, 100% { height: 6px; }
+            50% { height: 22px; }
+        }
+        .voice-bar {
+            width: 3px;
+            background: #ef4444;
+            border-radius: 999px;
+            animation: waveBounce 0.9s infinite ease-in-out;
+        }
+        .glass-dark {
+            background: rgba(13, 10, 11, 0.88);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(185, 28, 28, 0.35);
+        }
+    </style>
+</head>
+<body class="min-h-screen relative selection:bg-red-900 selection:text-white">
+
+    <!-- Floating Embers Background -->
+    <div id="embers-container"></div>
+
+    <!-- Global Process Loading Overlay -->
+    <div id="process-overlay" class="fixed inset-0 z-[100] bg-black/90 backdrop-blur-md hidden flex-col items-center justify-center">
+        <div class="relative w-24 h-24 flex items-center justify-center">
+            <div class="absolute inset-0 border-2 border-dashed border-red-600 rounded-full ritual-ring-outer"></div>
+            <div class="absolute inset-3 border-2 border-red-500/80 border-t-transparent rounded-full ritual-ring-inner"></div>
+            <span class="font-gothic text-red-500 font-black text-xl tracking-widest animate-pulse">XIDN</span>
+        </div>
+        <p id="process-text" class="mt-5 font-gothic text-sm tracking-[0.25em] text-red-400 uppercase animate-pulse">MEMPROSES PROTOKOL GELAP...</p>
+    </div>
+
+    <!-- Emergency Lockdown Overlay -->
+    <div id="lockdown-overlay" class="fixed inset-0 z-[95] bg-black/95 backdrop-blur-lg hidden flex-col items-center justify-center p-6 text-center">
+        <div class="w-24 h-24 rounded-full bg-red-950/60 border-2 border-red-600 flex items-center justify-center mb-5 animate-crimson-pulse">
+            <span class="text-4xl">🔒</span>
+        </div>
+        <h2 class="font-gothic text-3xl font-black text-red-500 tracking-[0.2em] crimson-text-glow">LOCKDOWN DARURAT</h2>
+        <p class="text-sm text-gray-300 max-w-md mt-3 leading-relaxed">
+            Seluruh jaringan <span class="text-red-400 font-bold">XIDN CHATS</span> sedang dikunci sementara oleh <span class="text-red-400 font-bold">Supreme Overlord</span> untuk protokol keamanan tingkat tinggi.
+        </p>
+        <button onclick="logoutUser()" class="mt-6 px-6 py-2.5 bg-red-900/80 hover:bg-red-700 text-white text-xs font-bold uppercase tracking-wider rounded-xl border border-red-500/50 transition">
+            Keluar Sesi
+        </button>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast-box" class="fixed top-5 right-5 z-[110] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ==================== AUTH SCREEN (LOGIN / REGISTER) ==================== -->
+    <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4 relative z-10">
+        <div class="w-full max-w-md glass-dark rounded-2xl p-8 crimson-glow relative overflow-hidden">
+            <div class="absolute -top-24 -right-24 w-48 h-48 bg-red-900/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="text-center mb-7">
+                <!-- Spinning Star inside Crimson Ring Logo -->
+                <div class="relative inline-flex items-center justify-center w-16 h-16 rounded-full bg-gradient-to-b from-red-900/60 to-black border border-red-600/60 mb-3 animate-crimson-pulse">
+                    <div class="absolute inset-1.5 rounded-full border border-red-500/30"></div>
+                    <svg class="w-9 h-9 text-red-500 drop-shadow-[0_0_10px_rgba(239,68,68,0.9)] animate-[spin_4s_linear_infinite]" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L14.8 8.6L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.6L12 2Z"/>
+                    </svg>
+                </div>
+                <h1 class="font-gothic text-3xl font-black tracking-[0.2em] text-red-500 crimson-text-glow">XIDN CHATS</h1>
+                <p class="text-xs text-gray-400 tracking-widest uppercase mt-1">Aliansi Bintang Kegelapan</p>
+            </div>
+
+            <!-- Tabs -->
+            <div class="grid grid-cols-2 bg-black/70 p-1 rounded-xl border border-red-900/40 mb-6">
+                <button id="tab-login-btn" onclick="switchAuthTab('login')" class="py-2.5 text-xs font-bold uppercase tracking-wider rounded-lg bg-gradient-to-r from-red-800 to-red-600 text-white shadow-lg transition">Masuk Akun</button>
+                <button id="tab-register-btn" onclick="switchAuthTab('register')" class="py-2.5 text-xs font-bold uppercase tracking-wider rounded-lg text-gray-400 hover:text-red-400 transition">Daftar Akun</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-red-400 uppercase tracking-wider mb-1.5">Nama Pengguna</label>
+                    <input type="text" id="login-username" required placeholder="Masukkan nama pengguna..." class="w-full bg-black/80 border border-red-900/50 focus:border-red-500 rounded-xl px-4 py-3 text-sm text-white outline-none transition">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-red-400 uppercase tracking-wider mb-1.5">Password</label>
+                    <input type="password" id="login-password" required placeholder="••••••••" class="w-full bg-black/80 border border-red-900/50 focus:border-red-500 rounded-xl px-4 py-3 text-sm text-white outline-none transition">
+                </div>
+                <button type="submit" class="w-full py-3.5 mt-2 bg-gradient-to-r from-red-900 via-red-700 to-red-900 hover:from-red-700 hover:to-red-600 text-white font-gothic font-bold tracking-[0.18em] rounded-xl border border-red-500/50 shadow-[0_0_20px_rgba(220,38,38,0.4)] transition transform active:scale-[0.98]">
+                    MASUK KE KEGELAPAN
+                </button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="register-form" onsubmit="handleRegister(event)" class="space-y-4 hidden">
+                <div>
+                    <label class="block text-xs font-semibold text-red-400 uppercase tracking-wider mb-1.5">Nama Pengguna</label>
+                    <input type="text" id="reg-username" required placeholder="Nama identitas Anda..." class="w-full bg-black/80 border border-red-900/50 focus:border-red-500 rounded-xl px-4 py-3 text-sm text-white outline-none transition">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-red-400 uppercase tracking-wider mb-1.5">Nomor Pengguna (Rahasia)</label>
+                    <input type="tel" id="reg-phone" required placeholder="08xxxxxxxxxx" class="w-full bg-black/80 border border-red-900/50 focus:border-red-500 rounded-xl px-4 py-3 text-sm text-white outline-none transition">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-red-400 uppercase tracking-wider mb-1.5">Password</label>
+                    <input type="password" id="reg-password" required placeholder="Buat kata sandi kuat..." class="w-full bg-black/80 border border-red-900/50 focus:border-red-500 rounded-xl px-4 py-3 text-sm text-white outline-none transition">
+                </div>
+                <p class="text-[11px] text-gray-400 bg-red-950/30 border border-red-900/40 rounded-lg p-2.5">
+                    * Otomatis mendapatkan <span class="text-red-400 font-bold">Kode Pengguna Unik</span> & <span id="reg-daily-info" class="text-red-400 font-bold">2 Credit Harian</span> gratis.
+                </p>
+                <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-red-900 via-red-700 to-red-900 hover:from-red-700 hover:to-red-600 text-white font-gothic font-bold tracking-[0.18em] rounded-xl border border-red-500/50 shadow-[0_0_20px_rgba(220,38,38,0.4)] transition">
+                    CIPTAKAN IDENTITAS GELAP
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN APP DASHBOARD ==================== -->
+    <div id="main-app" class="hidden min-h-screen flex flex-col relative z-10 max-w-7xl mx-auto">
+
+        <!-- Global Admin Broadcast Banner -->
+        <div id="global-broadcast-banner" class="hidden bg-gradient-to-r from-red-950 via-red-800 to-red-950 border-b border-red-400 px-4 py-2.5 flex items-center justify-between gap-3 shadow-[0_0_25px_rgba(220,38,38,0.6)]">
+            <div class="flex items-center gap-2.5">
+                <span class="px-2 py-0.5 bg-black text-red-400 font-gothic font-black text-[10px] tracking-widest rounded border border-red-500 animate-pulse">📢 BROADCAST OVERLORD</span>
+                <p id="global-broadcast-text" class="text-xs sm:text-sm font-bold text-white tracking-wide"></p>
+            </div>
+            <button onclick="dismissBroadcastBanner()" class="text-xs text-red-200 hover:text-white font-bold px-2">✕</button>
+        </div>
+
+        <!-- Top Navbar -->
+        <header class="glass-dark border-b border-red-900/50 px-4 py-3 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-30">
+            <div class="flex items-center gap-3">
+                <div id="header-avatar-box" class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-800 to-black border border-red-600 flex items-center justify-center shadow-[0_0_15px_rgba(220,38,38,0.4)] transition-all">
+                    <span class="font-gothic font-black text-red-400 text-lg">X</span>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="font-gothic font-bold text-lg tracking-widest text-red-500">XIDN CHATS</h1>
+                        <span id="header-badge" class="hidden px-2 py-0.5 text-[10px] font-bold rounded bg-red-950 border border-red-500/60 text-red-300"></span>
+                        <span id="header-incognito-tag" class="hidden px-2 py-0.5 text-[10px] font-bold rounded bg-purple-950 border border-purple-500/60 text-purple-300">🕵️ INCOGNITO</span>
+                    </div>
+                    <p class="text-[11px] text-gray-400">User: <span id="header-username" class="text-white font-semibold">---</span> • Kode: <span id="header-code" class="font-mono-code text-red-400">---</span></p>
+                </div>
+            </div>
+
+            <!-- Credit & Navigation -->
+            <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+                <div class="px-3 py-1.5 rounded-xl bg-black/90 border border-red-600/60 flex items-center gap-2 shadow-[0_0_12px_rgba(220,38,38,0.25)]">
+                    <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+                    <span class="text-[11px] uppercase tracking-wider text-gray-400">Credit:</span>
+                    <span id="header-credit" class="font-mono-code font-bold text-sm text-red-400 max-w-[130px] truncate">0</span>
+                </div>
+
+                <button onclick="switchMainView('chats')" id="nav-chats" class="px-3 py-2 rounded-xl text-xs font-bold bg-red-800/80 text-white border border-red-500/50 transition">Obrolan</button>
+                <button onclick="switchMainView('profile')" id="nav-profile" class="px-3 py-2 rounded-xl text-xs font-bold bg-black/60 text-gray-300 hover:text-white border border-red-900/40 transition">Profil</button>
+                <button onclick="switchMainView('admin')" id="nav-admin" class="hidden px-3 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-red-950 to-red-800 text-red-200 border border-red-500 animate-pulse transition">👑 Panel Admin</button>
+                <button onclick="logoutUser()" class="px-3 py-2 rounded-xl text-xs font-bold bg-black/80 text-red-400 hover:bg-red-950 border border-red-900/50 transition">Keluar</button>
+            </div>
+        </header>
+
+        <!-- ==================== DARK STORY 24 JAM BAR ==================== -->
+        <section class="glass-dark border-b border-red-900/40 px-4 py-3">
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-gothic uppercase tracking-widest text-red-400 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span> Dark Story 24 Jam (Global Public)
+                </span>
+                <button onclick="openCreateStoryModal()" class="text-[11px] bg-red-900/60 hover:bg-red-700 text-white px-2.5 py-1 rounded-lg border border-red-500/50 font-semibold transition">+ Buat Story</button>
+            </div>
+            <div id="stories-bar" class="flex items-center gap-3 overflow-x-auto pb-1">
+                <!-- Stories injected dynamically -->
+            </div>
+        </section>
+
+        <!-- ==================== VIEW 1: CHATS & DARK CHAMBERS ==================== -->
+        <main id="view-chats" class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 p-4">
+
+            <!-- Left Sidebar: Search Code, Direct Chats, Dark Chambers -->
+            <aside class="lg:col-span-4 glass-dark rounded-2xl p-4 flex flex-col gap-4 h-[calc(100vh-215px)] min-h-[500px]">
+                <!-- Search User by Code -->
+                <div class="bg-black/70 p-3 rounded-xl border border-red-900/50">
+                    <label class="block text-[11px] font-bold uppercase tracking-wider text-red-400 mb-1.5">Cari Pengguna (Kode Unik)</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="search-user-code" placeholder="Contoh: XIDN-88219" class="flex-1 bg-black border border-red-900/60 focus:border-red-500 rounded-lg px-3 py-2 text-xs font-mono-code text-white uppercase outline-none">
+                        <button onclick="searchUserByCode()" class="px-3 py-2 bg-red-700 hover:bg-red-600 text-white text-xs font-bold rounded-lg transition">Cari</button>
+                    </div>
+                    <!-- Search Result Card -->
+                    <div id="search-result-card" class="hidden mt-3 p-3 rounded-xl bg-red-950/30 border border-red-600/50 flex items-center justify-between">
+                        <div>
+                            <div class="flex items-center gap-1.5">
+                                <span id="found-user-dot" class="w-2 h-2 rounded-full bg-red-500"></span>
+                                <p id="found-user-name" class="text-sm font-bold text-white">Nama</p>
+                                <span id="found-user-badge" class="text-[10px] px-1.5 py-0.5 rounded bg-red-900 text-red-200 hidden"></span>
+                            </div>
+                            <p id="found-user-bio" class="text-[11px] text-gray-400 italic mt-0.5">Bio...</p>
+                        </div>
+                        <button onclick="startChatWithFoundUser()" class="px-3 py-1.5 bg-red-600 hover:bg-red-500 text-white text-xs font-bold rounded-lg shadow">Chat</button>
+                    </div>
+                </div>
+
+                <!-- Mode Switcher: Direct Chat vs Dark Chambers -->
+                <div class="grid grid-cols-2 bg-black/80 p-1 rounded-xl border border-red-900/40">
+                    <button id="side-tab-dm" onclick="switchSidebarTab('dm')" class="py-1.5 text-xs font-bold rounded-lg bg-red-800 text-white">Chat Pribadi</button>
+                    <button id="side-tab-chambers" onclick="switchSidebarTab('chambers')" class="py-1.5 text-xs font-bold rounded-lg text-gray-400 hover:text-white">Dark Chambers</button>
+                </div>
+
+                <!-- Direct Contacts List -->
+                <div id="dm-list-container" class="flex-1 overflow-y-auto space-y-2 pr-1">
+                    <p class="text-xs text-gray-500 text-center py-6">Cari kode pengguna teman untuk memulai obrolan terenkripsi.</p>
+                </div>
+
+                <!-- Dark Chambers List -->
+                <div id="chambers-list-container" class="hidden flex-1 overflow-y-auto space-y-2 pr-1">
+                    <div class="grid grid-cols-2 gap-2 mb-2">
+                        <button onclick="openCreateChamberModal()" class="py-2 bg-red-800/80 hover:bg-red-700 text-white text-[11px] font-bold rounded-lg border border-red-500/40">+ Buat Ruang</button>
+                        <button onclick="openJoinChamberModal()" class="py-2 bg-black hover:bg-red-950 text-red-300 text-[11px] font-bold rounded-lg border border-red-800/60">Gabung Kode</button>
+                    </div>
+                    <div id="chambers-items" class="space-y-2"></div>
+                </div>
+            </aside>
+
+            <!-- Right Area: Active Chat Room -->
+            <section class="lg:col-span-8 glass-dark rounded-2xl flex flex-col h-[calc(100vh-215px)] min-h-[500px] overflow-hidden relative">
+                <!-- Empty State -->
+                <div id="chat-empty-state" class="flex-1 flex flex-col items-center justify-center p-6 text-center">
+                    <div class="w-20 h-20 rounded-full bg-red-950/40 border border-red-800/60 flex items-center justify-center mb-4 animate-crimson-pulse">
+                        <span class="font-gothic text-3xl text-red-500 font-black">XIDN</span>
+                    </div>
+                    <h2 class="font-gothic text-xl text-red-400 font-bold tracking-widest">RUANG OBROLAN TERKUNCI</h2>
+                    <p class="text-xs text-gray-400 max-w-sm mt-2 leading-relaxed">Pilih kontak atau masukkan <span class="text-red-400 font-semibold">Kode Pengguna</span> teman Anda. Setiap pengiriman pesan membutuhkan <span class="text-red-400 font-bold">1 Credit</span>.</p>
+                </div>
+
+                <!-- Room Secret Key Lock Overlay -->
+                <div id="room-lock-overlay" class="hidden flex-1 flex flex-col items-center justify-center p-6 text-center bg-black/95 z-20">
+                    <div class="w-16 h-16 rounded-full bg-red-950/60 border border-red-500 flex items-center justify-center mb-4 animate-crimson-pulse">
+                        <span class="text-2xl">🔐</span>
+                    </div>
+                    <h3 class="font-gothic text-lg font-bold text-red-500 tracking-widest">RUANG TERKUNCI SANDI RAHASIA</h3>
+                    <p class="text-xs text-gray-400 max-w-xs mt-1 mb-4">Masukkan Kunci Rahasia yang Anda atur untuk membuka riwayat obrolan ini.</p>
+                    <form onsubmit="unlockActiveRoom(event)" class="w-full max-w-xs space-y-3">
+                        <input type="password" id="room-unlock-input" required placeholder="Masukkan kunci ruang..." class="w-full bg-black border border-red-800 focus:border-red-500 rounded-xl px-4 py-2.5 text-sm text-center text-white outline-none">
+                        <button type="submit" class="w-full py-2.5 bg-red-700 hover:bg-red-600 text-white font-bold text-xs uppercase rounded-xl transition">Buka Kunci Ruang</button>
+                    </form>
+                </div>
+
+                <!-- Active Chat Interface -->
+                <div id="chat-active-box" class="hidden flex-1 flex flex-col h-full">
+                    <!-- Chat Header -->
+                    <div class="px-4 py-3 bg-black/80 border-b border-red-900/50 flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="relative shrink-0">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-red-900 to-black border border-red-500 flex items-center justify-center font-gothic font-bold text-red-300" id="chat-partner-avatar">?</div>
+                                <span id="chat-partner-status-dot" class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-red-600 border-2 border-black" title="Offline"></span>
+                            </div>
+                            <div class="truncate">
+                                <div class="flex items-center gap-2">
+                                    <h3 id="chat-partner-name" class="font-bold text-sm text-white truncate">---</h3>
+                                    <span id="chat-partner-badge" class="hidden text-[10px] px-2 py-0.5 rounded bg-red-900/80 border border-red-500/50 text-red-200 font-bold shrink-0"></span>
+                                </div>
+                                <p id="chat-partner-sub" class="text-[11px] text-gray-400 truncate">Offline</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button onclick="openRoomKeyModal()" title="Atur Kunci Rahasia Ruang" class="px-2.5 py-1.5 rounded-lg bg-black hover:bg-red-950 border border-red-800/60 text-[11px] text-red-300 font-bold transition">
+                                🔐 Kunci Ruang
+                            </button>
+                            <div id="chamber-code-pill" class="hidden px-3 py-1 rounded-lg bg-red-950/60 border border-red-600/50 text-[11px] font-mono-code text-red-300"></div>
+                        </div>
+                    </div>
+
+                    <!-- Messages Feed -->
+                    <div id="messages-feed" class="flex-1 overflow-y-auto p-4 space-y-3 bg-[radial-gradient(ellipse_at_center,_rgba(127,29,29,0.12)_0%,_rgba(5,5,5,0.95)_100%)]">
+                    </div>
+
+                    <!-- Image Preview Banner -->
+                    <div id="image-preview-bar" class="hidden px-4 py-2 bg-red-950/50 border-t border-red-800 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <img id="preview-img-thumb" src="" class="w-10 h-10 object-cover rounded border border-red-500">
+                            <span class="text-xs text-red-200">Gambar siap dikirim (1 Credit)</span>
+                        </div>
+                        <button onclick="clearImageAttachment()" class="text-xs text-red-400 hover:text-white font-bold">Batal ✕</button>
+                    </div>
+
+                    <!-- Voice Recording Banner -->
+                    <div id="voice-recording-bar" class="hidden px-4 py-2.5 bg-red-950/80 border-t border-red-500 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-red-500 animate-ping"></span>
+                            <span class="text-xs font-bold text-red-200">Merekam Suara... <span id="voice-timer" class="font-mono-code">00:00</span></span>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="cancelVoiceRecording()" class="px-2.5 py-1 text-xs bg-black text-gray-300 rounded-lg border border-gray-700">Batal</button>
+                            <button onclick="stopAndSendVoice()" class="px-3 py-1 text-xs bg-red-600 text-white font-bold rounded-lg">Kirim Suara (1 Credit)</button>
+                        </div>
+                    </div>
+
+                    <!-- Emoji Quick Picker -->
+                    <div id="emoji-picker-box" class="hidden px-4 py-2 bg-black/95 border-t border-red-900/50 flex flex-wrap gap-2">
+                        <button type="button" onclick="insertEmoji('💀')" class="text-lg hover:scale-125 transition">💀</button>
+                        <button type="button" onclick="insertEmoji('🩸')" class="text-lg hover:scale-125 transition">🩸</button>
+                        <button type="button" onclick="insertEmoji('🔥')" class="text-lg hover:scale-125 transition">🔥</button>
+                        <button type="button" onclick="insertEmoji('👑')" class="text-lg hover:scale-125 transition">👑</button>
+                        <button type="button" onclick="insertEmoji('🖤')" class="text-lg hover:scale-125 transition">🖤</button>
+                        <button type="button" onclick="insertEmoji('😈')" class="text-lg hover:scale-125 transition">😈</button>
+                        <button type="button" onclick="insertEmoji('⚡')" class="text-lg hover:scale-125 transition">⚡</button>
+                        <button type="button" onclick="insertEmoji('🗡️')" class="text-lg hover:scale-125 transition">🗡️</button>
+                        <button type="button" onclick="insertEmoji('👁️')" class="text-lg hover:scale-125 transition">👁️</button>
+                        <button type="button" onclick="insertEmoji('😂')" class="text-lg hover:scale-125 transition">😂</button>
+                    </div>
+
+                    <!-- Chat Input Bar -->
+                    <form onsubmit="sendChatMessage(event)" class="p-3 bg-black/90 border-t border-red-900/50 flex items-center gap-2 flex-wrap sm:flex-nowrap">
+                        <input type="file" id="chat-image-input" accept="image/*" class="hidden" onchange="handleImageSelected(event)">
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="document.getElementById('chat-image-input').click()" title="Kirim Gambar" class="p-2.5 rounded-xl bg-red-950/50 hover:bg-red-800 text-red-400 hover:text-white border border-red-900/50 transition">
+                                🖼️
+                            </button>
+                            <button type="button" onclick="toggleEmojiPicker()" title="Emoji" class="p-2.5 rounded-xl bg-red-950/50 hover:bg-red-800 text-red-400 hover:text-white border border-red-900/50 transition">
+                                😈
+                            </button>
+                            <button type="button" onclick="startVoiceRecording()" title="Rekam Pesan Suara" class="p-2.5 rounded-xl bg-red-950/50 hover:bg-red-800 text-red-400 hover:text-white border border-red-900/50 transition">
+                                🎙️
+                            </button>
+                            <!-- Self-Destruct Timer Selector -->
+                            <select id="self-destruct-select" title="Timer Pesan Musnah Otomatis" class="bg-red-950/60 border border-red-800/70 text-red-300 text-xs font-mono-code rounded-xl px-2 py-2.5 outline-none cursor-pointer">
+                                <option value="0">⏳ Kekal</option>
+                                <option value="10">💣 10d</option>
+                                <option value="30">💣 30d</option>
+                                <option value="60">💣 60d</option>
+                            </select>
+                        </div>
+                        <input type="text" id="chat-message-input" oninput="handleUserTyping()" placeholder="Ketik pesan gelap... (1 Credit)" class="flex-1 min-w-[140px] bg-black border border-red-900/60 focus:border-red-500 rounded-xl px-4 py-2.5 text-sm text-white outline-none">
+                        <button type="submit" class="px-5 py-2.5 bg-gradient-to-r from-red-800 to-red-600 hover:from-red-700 hover:to-red-500 text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-[0_0_15px_rgba(220,38,38,0.4)] transition">
+                            Kirim
+                        </button>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <!-- ==================== VIEW 2: PROFIL PENGGUNA, AURA, INCOGNITO & VOUCHER ==================== -->
+        <main id="view-profile" class="hidden flex-1 p-4 max-w-2xl mx-auto w-full">
+            <div class="glass-dark rounded-2xl p-6 crimson-glow space-y-6">
+                <div class="flex items-center justify-between border-b border-red-900/50 pb-4">
+                    <div>
+                        <h2 class="font-gothic text-2xl font-bold text-red-500">PROFIL IDENTITAS GELAP</h2>
+                        <p class="text-xs text-gray-400">Kelola nama samaran, bio, aura profil, mode penyamaran, dan voucher.</p>
+                    </div>
+                    <span id="profile-badge-display" class="hidden px-3 py-1 rounded-lg bg-red-900/70 border border-red-500 text-xs font-bold text-red-200"></span>
+                </div>
+
+                <!-- Locked User Code -->
+                <div class="bg-black/80 p-4 rounded-xl border border-red-700/50 flex items-center justify-between">
+                    <div>
+                        <span class="text-[11px] uppercase tracking-wider text-gray-400 block">Kode Pengguna Permanen (Tidak Dapat Diubah)</span>
+                        <span id="profile-user-code" class="font-mono-code text-xl font-bold text-red-400 tracking-widest">XIDN-000000</span>
+                    </div>
+                    <button onclick="copyUserCode()" class="px-3 py-2 bg-red-900/60 hover:bg-red-700 text-white text-xs font-bold rounded-lg border border-red-500/40">Salin Kode</button>
+                </div>
+
+                <!-- Edit Name, Bio, Aura & Incognito -->
+                <form onsubmit="saveUserProfile(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-red-400 uppercase mb-1">Ubah Nama Pengguna</label>
+                        <input type="text" id="profile-edit-name" required class="w-full bg-black/80 border border-red-900/60 focus:border-red-500 rounded-xl px-4 py-3 text-sm text-white outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-red-400 uppercase mb-1">Bio Gelap</label>
+                        <textarea id="profile-edit-bio" rows="2" placeholder="Tulis kutipan misterius Anda..." class="w-full bg-black/80 border border-red-900/60 focus:border-red-500 rounded-xl px-4 py-3 text-sm text-white outline-none"></textarea>
+                    </div>
+
+                    <!-- Aura Profil & Bingkai Neon -->
+                    <div>
+                        <label class="block text-xs font-bold text-red-400 uppercase mb-1.5">✨ Aura Profil & Bingkai Neon</label>
+                        <select id="profile-edit-aura" class="w-full bg-black/80 border border-red-900/60 focus:border-red-500 rounded-xl px-4 py-3 text-sm text-white outline-none">
+                            <option value="aura-crimson">🩸 Crimson Blood Glow (Default)</option>
+                            <option value="aura-violet">🔮 Abyssal Void Violet</option>
+                            <option value="aura-emerald">🧪 Venomous Emerald</option>
+                            <option value="aura-gold">👑 Sovereign Overlord Gold</option>
+                        </select>
+                    </div>
+
+                    <!-- Mode Penyamaran / Incognito Status -->
+                    <div class="p-3.5 rounded-xl bg-black/80 border border-red-900/50 flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-bold text-white">🕵️ Mode Penyamaran (Incognito Status)</p>
+                            <p class="text-[11px] text-gray-400">Sembunyikan status Online dan indikator "Sedang mengetik..." dari pengguna lain.</p>
+                        </div>
+                        <input type="checkbox" id="profile-incognito-toggle" class="w-5 h-5 accent-red-600 cursor-pointer">
+                    </div>
+
+                    <button type="submit" class="w-full py-3 bg-gradient-to-r from-red-900 to-red-700 hover:from-red-700 hover:to-red-600 text-white font-bold text-xs uppercase tracking-widest rounded-xl border border-red-500/50 transition">
+                        Simpan Perubahan Profil
+                    </button>
+                </form>
+
+                <!-- Redeem Voucher Section -->
+                <div class="pt-4 border-t border-red-900/50">
+                    <label class="block text-xs font-bold text-red-400 uppercase mb-1.5">Klaim Kode Voucher Credit</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="redeem-voucher-input" placeholder="Masukkan kode voucher (cth: XIDN-VIP2026)" class="flex-1 bg-black/80 border border-red-900/60 focus:border-red-500 rounded-xl px-4 py-3 text-sm font-mono-code uppercase text-white outline-none">
+                        <button onclick="redeemVoucherCode()" class="px-5 py-3 bg-red-700 hover:bg-red-600 text-white font-bold text-xs uppercase rounded-xl transition">Klaim</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- ==================== VIEW 3: PANEL ADMIN (PUTRA) ==================== -->
+        <main id="view-admin" class="hidden flex-1 p-4 space-y-6">
+            <!-- Admin Top Header & Voucher Creator -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                <div class="lg:col-span-5 glass-dark rounded-2xl p-5 crimson-glow flex flex-col justify-between">
+                    <div>
+                        <span class="px-2.5 py-1 rounded bg-red-600 text-white text-[10px] font-black uppercase tracking-widest">SUPREME OVERLORD ACCESS</span>
+                        <h2 class="font-gothic text-2xl font-black text-red-500 mt-2">KONTROL ADMIN XIDN</h2>
+                        <p class="text-xs text-gray-400 mt-1">Saldo Credit Admin: <span class="text-2xl font-bold text-red-400 align-middle">∞</span> (Unlimited)</p>
+                    </div>
+                    <div class="mt-4 p-4 rounded-xl bg-black/80 border border-red-800/60 flex items-center justify-between">
+                        <span class="text-xs text-gray-400 uppercase font-bold">Total Pengguna Terdaftar</span>
+                        <span id="admin-total-users" class="font-mono-code text-2xl font-black text-red-500">0</span>
+                    </div>
+                </div>
+
+                <!-- Create Voucher Code Box -->
+                <div class="lg:col-span-7 glass-dark rounded-2xl p-5 crimson-glow">
+                    <h3 class="font-gothic text-base font-bold text-red-400 uppercase tracking-wider mb-3">🎟️ Buat Kode Voucher / Redeem Code</h3>
+                    <form onsubmit="createVoucherAdmin(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-[11px] text-gray-400 mb-1">Kode Voucher</label>
+                            <input type="text" id="admin-voucher-code" required placeholder="XIDN-VIP2026" class="w-full bg-black border border-red-900/60 rounded-xl px-3 py-2.5 text-xs font-mono-code uppercase text-white outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-gray-400 mb-1">Jumlah Credit (Hingga 900 Digit)</label>
+                            <input type="text" id="admin-voucher-amount" required pattern="[0-9]+" placeholder="500" class="w-full bg-black border border-red-900/60 rounded-xl px-3 py-2.5 text-xs font-mono-code text-white outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-gray-400 mb-1">Maksimal Klaim (User)</label>
+                            <input type="number" id="admin-voucher-limit" required min="1" value="10" class="w-full bg-black border border-red-900/60 rounded-xl px-3 py-2.5 text-xs font-mono-code text-white outline-none">
+                        </div>
+                        <div class="sm:col-span-3 flex justify-end">
+                            <button type="submit" class="px-5 py-2.5 bg-gradient-to-r from-red-800 to-red-600 hover:from-red-700 hover:to-red-500 text-white font-bold text-xs uppercase rounded-xl transition">
+                                Terbitkan Voucher
+                            </button>
+                        </div>
+                    </form>
+                    <div id="admin-voucher-list" class="mt-3 flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+
+            <!-- Global Controls: Broadcast, Daily Reward Config, & Lockdown Killswitch -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                <!-- Broadcast Pengumuman Global -->
+                <div class="lg:col-span-6 glass-dark rounded-2xl p-5 crimson-glow space-y-3">
+                    <h3 class="font-gothic text-base font-bold text-red-400 uppercase tracking-wider">📢 Broadcast Pengumuman Global Aliansi</h3>
+                    <form onsubmit="sendGlobalBroadcast(event)" class="flex gap-2">
+                        <input type="text" id="admin-broadcast-input" placeholder="Tulis pengumuman darurat untuk semua user..." class="flex-1 bg-black border border-red-900/60 rounded-xl px-3.5 py-2.5 text-xs text-white outline-none">
+                        <button type="submit" class="px-4 py-2.5 bg-red-700 hover:bg-red-600 text-white font-bold text-xs uppercase rounded-xl transition">Kirim</button>
+                        <button type="button" onclick="clearGlobalBroadcast()" class="px-3 py-2.5 bg-black border border-red-800 text-red-300 font-bold text-xs rounded-xl">Hapus</button>
+                    </form>
+                </div>
+
+                <!-- Dynamic Daily Reward & Lockdown Killswitch -->
+                <div class="lg:col-span-6 glass-dark rounded-2xl p-5 crimson-glow grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-[11px] font-bold text-red-400 uppercase mb-1.5">🎁 Reward Credit Harian</label>
+                        <div class="flex gap-2">
+                            <input type="number" id="admin-daily-reward-input" min="0" value="2" class="w-20 bg-black border border-red-900/60 rounded-xl px-3 py-2 text-xs font-mono-code text-white outline-none">
+                            <button onclick="updateDailyRewardSetting()" class="flex-1 py-2 bg-red-800 hover:bg-red-700 text-white font-bold text-xs rounded-xl transition">Simpan</button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-red-400 uppercase mb-1.5">🚨 Platform Killswitch</label>
+                        <button id="admin-lockdown-btn" onclick="toggleSystemLockdown()" class="w-full py-2 bg-black hover:bg-red-950 text-red-300 font-bold text-xs uppercase rounded-xl border border-red-600 transition">
+                            🔒 Aktifkan Lockdown
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- List Pengguna -->
+            <div class="glass-dark rounded-2xl p-5 crimson-glow">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <h3 class="font-gothic text-lg font-bold text-red-400 uppercase tracking-wider">💀 List Pengguna Terdaftar</h3>
+                    <input type="text" id="admin-search-user" oninput="renderAdminUserList()" placeholder="Filter nama atau kode pengguna..." class="bg-black border border-red-900/60 rounded-xl px-3.5 py-2 text-xs text-white outline-none w-full sm:w-64">
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-red-900/60 text-[11px] uppercase text-red-400">
+                                <th class="py-3 px-3">Nama Pengguna</th>
+                                <th class="py-3 px-3">Kode</th>
+                                <th class="py-3 px-3">Status</th>
+                                <th class="py-3 px-3">Saldo Credit</th>
+                                <th class="py-3 px-3 text-right">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-users-tbody" class="divide-y divide-red-950/50 text-xs">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Log Investigasi & Audit Aktivitas -->
+            <div class="glass-dark rounded-2xl p-5 crimson-glow">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="font-gothic text-base font-bold text-red-400 uppercase tracking-wider">📜 Log Investigasi & Audit Aktivitas</h3>
+                    <span class="text-[11px] text-gray-400">25 Aktivitas Terbaru</span>
+                </div>
+                <div id="admin-audit-logs" class="max-h-56 overflow-y-auto space-y-1.5 bg-black/80 p-3 rounded-xl border border-red-900/40 font-mono-code text-[11px]">
+                    <p class="text-gray-500">Memuat log sistem...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ==================== MODAL: ATUR KUNCI RAHASIA RUANG ==================== -->
+    <div id="room-key-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="w-full max-w-sm glass-dark rounded-2xl p-6 crimson-glow space-y-4">
+            <div class="flex justify-between items-center">
+                <h3 class="font-gothic text-base font-bold text-red-500">🔐 KUNCI RAHASIA RUANG</h3>
+                <button onclick="closeRoomKeyModal()" class="text-gray-400 hover:text-white">✕</button>
+            </div>
+            <p class="text-xs text-gray-400">Lindungi akses ke ruang obrolan ini dengan kata sandi lokal khusus pada perangkat Anda.</p>
+            <input type="password" id="new-room-key-input" placeholder="Kosongkan untuk menghapus kunci..." class="w-full bg-black border border-red-900/60 rounded-xl px-4 py-2.5 text-sm text-white outline-none">
+            <div class="flex gap-2">
+                <button onclick="saveRoomSecretKey()" class="flex-1 py-2.5 bg-red-700 hover:bg-red-600 text-white font-bold text-xs uppercase rounded-xl">Simpan Kunci</button>
+                <button onclick="removeRoomSecretKey()" class="px-4 py-2.5 bg-black border border-red-800 text-red-300 font-bold text-xs rounded-xl">Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: DETAIL & KELOLA PENGGUNA (ADMIN) ==================== -->
+    <div id="admin-user-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="w-full max-w-xl glass-dark rounded-2xl p-6 crimson-glow space-y-5 my-8">
+            <div class="flex items-center justify-between border-b border-red-900/60 pb-3">
+                <h3 class="font-gothic text-lg font-bold text-red-500">DETAIL & KONTROL PENGGUNA</h3>
+                <button onclick="closeAdminUserModal()" class="text-gray-400 hover:text-white font-bold text-lg">✕</button>
+            </div>
+
+            <!-- Full Confidential Data -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-black/80 p-4 rounded-xl border border-red-900/50 text-xs">
+                <div>
+                    <span class="text-gray-500 block">Nama Pengguna:</span>
+                    <span id="modal-u-name" class="font-bold text-white text-sm">---</span>
+                </div>
+                <div>
+                    <span class="text-gray-500 block">Kode Pengguna:</span>
+                    <span id="modal-u-code" class="font-mono-code font-bold text-red-400 text-sm">---</span>
+                </div>
+                <div>
+                    <span class="text-gray-500 block">Nomor Pengguna (Rahasia):</span>
+                    <span id="modal-u-phone" class="font-mono-code font-bold text-amber-400 text-sm">---</span>
+                </div>
+                <div>
+                    <span class="text-gray-500 block">Password Akun (Rahasia):</span>
+                    <span id="modal-u-pass" class="font-mono-code font-bold text-red-300 text-sm">---</span>
+                </div>
+                <div class="sm:col-span-2 pt-2 border-t border-red-950">
+                    <span class="text-gray-500 block">Saldo Credit Saat Ini:</span>
+                    <span id="modal-u-credit" class="font-mono-code font-bold text-red-400 text-xs break-all">0</span>
+                </div>
+            </div>
+
+            <!-- Kirim & Tarik Credit (Up to 900 Digits) -->
+            <div class="space-y-2">
+                <label class="block text-xs font-bold text-red-400 uppercase">Kelola Credit (Mendukung Hingga 900 Digit)</label>
+                <input type="text" id="admin-credit-amount" placeholder="Masukkan nominal angka (contoh: 1 atau 999999999999...)" class="w-full bg-black border border-red-900/60 rounded-xl px-3.5 py-2.5 text-xs font-mono-code text-white outline-none">
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="adminModifyCredit('add')" class="py-2.5 bg-emerald-900/70 hover:bg-emerald-700 text-emerald-100 font-bold text-xs rounded-xl border border-emerald-500/40 transition">+ Kirim Credit</button>
+                    <button onclick="adminModifyCredit('deduct')" class="py-2.5 bg-amber-900/70 hover:bg-amber-700 text-amber-100 font-bold text-xs rounded-xl border border-amber-500/40 transition">- Potong / Tarik Credit</button>
+                </div>
+            </div>
+
+            <!-- Custom Badge Gelap -->
+            <div class="space-y-2">
+                <label class="block text-xs font-bold text-red-400 uppercase">Sematkan Gelar / Custom Badge Gelap</label>
+                <div class="flex flex-wrap gap-1.5 mb-1">
+                    <button type="button" onclick="setBadgePreset('👑 ELITE')" class="px-2 py-1 text-[11px] bg-red-950 border border-red-700 rounded text-red-200">👑 ELITE</button>
+                    <button type="button" onclick="setBadgePreset('🩸 VAMPIRE')" class="px-2 py-1 text-[11px] bg-red-950 border border-red-700 rounded text-red-200">🩸 VAMPIRE</button>
+                    <button type="button" onclick="setBadgePreset('💀 EXECUTIONER')" class="px-2 py-1 text-[11px] bg-red-950 border border-red-700 rounded text-red-200">💀 EXECUTIONER</button>
+                    <button type="button" onclick="setBadgePreset('')" class="px-2 py-1 text-[11px] bg-black border border-gray-700 rounded text-gray-400">Hapus Gelar</button>
+                </div>
+                <div class="flex gap-2">
+                    <input type="text" id="admin-badge-input" placeholder="Gelar kustom..." class="flex-1 bg-black border border-red-900/60 rounded-xl px-3 py-2 text-xs text-white outline-none">
+                    <button onclick="adminUpdateBadge()" class="px-4 py-2 bg-red-800 hover:bg-red-700 text-white text-xs font-bold rounded-xl">Simpan Gelar</button>
+                </div>
+            </div>
+
+            <!-- Reset Password Pengguna -->
+            <div class="space-y-2">
+                <label class="block text-xs font-bold text-red-400 uppercase">Reset Password Pengguna</label>
+                <div class="flex gap-2">
+                    <input type="text" id="admin-new-password" placeholder="Masukkan password baru..." class="flex-1 bg-black border border-red-900/60 rounded-xl px-3 py-2 text-xs text-white outline-none">
+                    <button onclick="adminResetPassword()" class="px-4 py-2 bg-red-900 hover:bg-red-700 text-white text-xs font-bold rounded-xl">Reset Password</button>
+                </div>
+            </div>
+
+            <!-- Block / Unblock / Hapus Pengguna -->
+            <div class="pt-3 border-t border-red-900/50 grid grid-cols-2 gap-3">
+                <button id="modal-btn-block" onclick="adminToggleBlockUser()" class="py-2.5 bg-amber-950 hover:bg-amber-800 text-amber-200 font-bold text-xs rounded-xl border border-amber-600/50 transition">Block Pengguna</button>
+                <button onclick="adminDeleteUser()" class="py-2.5 bg-red-950 hover:bg-red-700 text-red-200 font-bold text-xs rounded-xl border border-red-600 transition">🗑️ Hapus Permanen</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: CREATE & VIEW DARK STORY ==================== -->
+    <div id="create-story-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="w-full max-w-md glass-dark rounded-2xl p-6 crimson-glow space-y-4">
+            <div class="flex justify-between items-center">
+                <h3 class="font-gothic text-lg font-bold text-red-500">UNGGAH DARK STORY 24 JAM</h3>
+                <button onclick="closeCreateStoryModal()" class="text-gray-400 hover:text-white">✕</button>
+            </div>
+            <form onsubmit="publishDarkStory(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs text-red-400 font-bold mb-1">Gambar Story (Opsional)</label>
+                    <input type="file" id="story-image-input" accept="image/*" class="w-full text-xs text-gray-300 bg-black border border-red-900/60 rounded-xl p-2">
+                </div>
+                <div>
+                    <label class="block text-xs text-red-400 font-bold mb-1">Teks / Caption Gelap</label>
+                    <textarea id="story-caption-input" rows="3" required placeholder="Tulis pesan untuk seluruh penghuni XIDN..." class="w-full bg-black border border-red-900/60 rounded-xl p-3 text-sm text-white outline-none"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 bg-gradient-to-r from-red-800 to-red-600 text-white font-bold text-xs uppercase rounded-xl">Publikasikan Story (24 Jam)</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="view-story-modal" class="fixed inset-0 z-50 bg-black/95 backdrop-blur-md hidden items-center justify-center p-4">
+        <div class="w-full max-w-md glass-dark rounded-2xl overflow-hidden crimson-glow flex flex-col max-h-[90vh]">
+            <div class="p-4 bg-black/90 border-b border-red-900/50 flex items-center justify-between">
+                <div>
+                    <h4 id="view-story-author" class="font-bold text-sm text-red-400">Author</h4>
+                    <span id="view-story-time" class="text-[10px] text-gray-400">Baru saja</span>
+                </div>
+                <button onclick="closeViewStoryModal()" class="text-gray-400 hover:text-white text-lg font-bold">✕</button>
+            </div>
+            <div class="p-5 flex-1 overflow-y-auto flex flex-col items-center justify-center text-center bg-gradient-to-b from-red-950/30 to-black space-y-4">
+                <img id="view-story-img" src="" class="hidden max-h-64 rounded-xl border border-red-600/60 object-contain">
+                <p id="view-story-caption" class="text-base font-medium text-white leading-relaxed"></p>
+            </div>
+            <div class="p-4 bg-black/90 border-t border-red-900/50">
+                <p class="text-[11px] font-bold text-red-400 uppercase mb-1.5">👁️ Dilihat Oleh (<span id="view-story-views-count">0</span>):</p>
+                <div id="view-story-viewers-list" class="flex flex-wrap gap-1.5 max-h-20 overflow-y-auto"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: DARK CHAMBERS (CREATE / JOIN) ==================== -->
+    <div id="create-chamber-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="w-full max-w-md glass-dark rounded-2xl p-6 crimson-glow space-y-4">
+            <div class="flex justify-between items-center">
+                <h3 class="font-gothic text-lg font-bold text-red-500">BUAT DARK CHAMBER (GRUP)</h3>
+                <button onclick="closeChamberModals()" class="text-gray-400 hover:text-white">✕</button>
+            </div>
+            <form onsubmit="createVipChamber(event)" class="space-y-3">
+                <input type="text" id="chamber-create-name" required placeholder="Nama Ruang Rahasia..." class="w-full bg-black border border-red-900/60 rounded-xl px-4 py-3 text-sm text-white outline-none">
+                <input type="password" id="chamber-create-pass" required placeholder="Password Akses Ruang..." class="w-full bg-black border border-red-900/60 rounded-xl px-4 py-3 text-sm text-white outline-none">
+                <button type="submit" class="w-full py-3 bg-red-700 hover:bg-red-600 text-white font-bold text-xs uppercase rounded-xl">Ciptakan Ruang</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="join-chamber-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="w-full max-w-md glass-dark rounded-2xl p-6 crimson-glow space-y-4">
+            <div class="flex justify-between items-center">
+                <h3 class="font-gothic text-lg font-bold text-red-500">GABUNG DARK CHAMBER</h3>
+                <button onclick="closeChamberModals()" class="text-gray-400 hover:text-white">✕</button>
+            </div>
+            <form onsubmit="joinVipChamber(event)" class="space-y-3">
+                <input type="text" id="chamber-join-code" required placeholder="Kode Ruang (cth: CHM-9921)" class="w-full bg-black border border-red-900/60 rounded-xl px-4 py-3 text-sm font-mono-code uppercase text-white outline-none">
+                <input type="password" id="chamber-join-pass" required placeholder="Password Ruang..." class="w-full bg-black border border-red-900/60 rounded-xl px-4 py-3 text-sm text-white outline-none">
+                <button type="submit" class="w-full py-3 bg-red-700 hover:bg-red-600 text-white font-bold text-xs uppercase rounded-xl">Masuk Ruang Rahasia</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== FIREBASE & APPLICATION LOGIC ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore, collection, doc, getDoc, getDocs, addDoc, setDoc, updateDoc, deleteDoc,
+            onSnapshot, arrayUnion
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // =========================================================================
+        // === KONFIGURASI FIREBASE ===
+        // =========================================================================
+        const appId = 'xidn-chats-vip';
+        const firebaseConfig = {
+            apiKey: "AIzaSyDkNpeXtraANGeOcb6BerNRhXTgiuU31kY",
+            authDomain: "xidn-chatting.firebaseapp.com",
+            projectId: "xidn-chatting",
+            storageBucket: "xidn-chatting.firebasestorage.app",
+            messagingSenderId: "256026749770",
+            appId: "1:256026749770:web:df8fe6ccea449d47d32fb3"
+        };
+        // =========================================================================
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // Firestore Collection References
+        const USERS_COL = () => collection(db, 'artifacts', appId, 'public', 'data', 'xidn_users');
+        const MESSAGES_COL = () => collection(db, 'artifacts', appId, 'public', 'data', 'xidn_messages');
+        const STORIES_COL = () => collection(db, 'artifacts', appId, 'public', 'data', 'xidn_stories');
+        const VOUCHERS_COL = () => collection(db, 'artifacts', appId, 'public', 'data', 'xidn_vouchers');
+        const CHAMBERS_COL = () => collection(db, 'artifacts', appId, 'public', 'data', 'xidn_chambers');
+        const LOGS_COL = () => collection(db, 'artifacts', appId, 'public', 'data', 'xidn_audit_logs');
+        const SYSTEM_DOC = () => doc(db, 'artifacts', appId, 'public', 'data', 'xidn_system', 'config');
+
+        // Global State
+        let currentUser = null;
+        let allUsers = [];
+        let allStories = [];
+        let allChambers = [];
+        let activeChat = null;
+        let foundUserCache = null;
+        let selectedAdminTargetId = null;
+        let pendingImageBase64 = null;
+        let typingTimeout = null;
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let voiceTimerInterval = null;
+        let voiceSeconds = 0;
+        let systemConfig = {
+            broadcastMessage: "",
+            broadcastId: "",
+            isLockdown: false,
+            dailyReward: 2
+        };
+        let unlockedRoomsSession = new Set();
+
+        // Audit Log Helper
+        async function writeAuditLog(action, actor = "SYSTEM") {
+            try {
+                await addDoc(LOGS_COL(), {
+                    action,
+                    actor,
+                    timestamp: Date.now()
+                });
+            } catch {}
+        }
+
+        // Visual Embers Generator
+        function spawnEmbers() {
+            const container = document.getElementById('embers-container');
+            if (!container) return;
+            for (let i = 0; i < 24; i++) {
+                const ember = document.createElement('div');
+                ember.className = 'ember';
+                ember.style.left = Math.random() * 100 + 'vw';
+                ember.style.animationDuration = (5 + Math.random() * 8) + 's';
+                ember.style.animationDelay = (Math.random() * 6) + 's';
+                container.appendChild(ember);
+            }
+        }
+        spawnEmbers();
+
+        // UI Helpers
+        window.showProcess = (msg = "MEMPROSES PROTOKOL GELAP...") => {
+            document.getElementById('process-text').textContent = msg;
+            const el = document.getElementById('process-overlay');
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        };
+        window.hideProcess = () => {
+            const el = document.getElementById('process-overlay');
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        };
+        window.showToast = (msg, type = 'info') => {
+            const box = document.getElementById('toast-box');
+            const toast = document.createElement('div');
+            const colors = type === 'error'
+                ? 'bg-red-950/95 border-red-500 text-red-200'
+                : 'bg-black/95 border-red-600 text-white';
+            toast.className = `px-4 py-3 rounded-xl border ${colors} text-xs font-semibold shadow-[0_0_20px_rgba(220,38,38,0.4)] transition-all duration-300`;
+            toast.textContent = msg;
+            box.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        };
+
+        // BigInt Helper (Supports up to 900+ digits safely)
+        function parseBigCredit(val) {
+            try {
+                const clean = String(val || '0').replace(/[^0-9]/g, '');
+                return clean ? BigInt(clean) : 0n;
+            } catch {
+                return 0n;
+            }
+        }
+
+        function getTodayDateStr() {
+            return new Date().toISOString().split('T')[0];
+        }
+
+        // Ensure Firebase Anonymous Auth
+        async function ensureFirebaseSession() {
+            if (!auth.currentUser) {
+                await signInAnonymously(auth);
+            }
+        }
+
+        // Auth Tab Switcher
+        window.switchAuthTab = (tab) => {
+            const loginForm = document.getElementById('login-form');
+            const regForm = document.getElementById('register-form');
+            const btnLogin = document.getElementById('tab-login-btn');
+            const btnReg = document.getElementById('tab-register-btn');
+            if (tab === 'login') {
+                loginForm.classList.remove('hidden');
+                regForm.classList.add('hidden');
+                btnLogin.className = 'py-2.5 text-xs font-bold uppercase tracking-wider rounded-lg bg-gradient-to-r from-red-800 to-red-600 text-white shadow-lg transition';
+                btnReg.className = 'py-2.5 text-xs font-bold uppercase tracking-wider rounded-lg text-gray-400 hover:text-red-400 transition';
+            } else {
+                regForm.classList.remove('hidden');
+                loginForm.classList.add('hidden');
+                btnReg.className = 'py-2.5 text-xs font-bold uppercase tracking-wider rounded-lg bg-gradient-to-r from-red-800 to-red-600 text-white shadow-lg transition';
+                btnLogin.className = 'py-2.5 text-xs font-bold uppercase tracking-wider rounded-lg text-gray-400 hover:text-red-400 transition';
+            }
+        };
+
+        // Register Account
+        window.handleRegister = async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('reg-username').value.trim();
+            const phone = document.getElementById('reg-phone').value.trim();
+            const password = document.getElementById('reg-password').value.trim();
+
+            if (username.toLowerCase() === 'putra') {
+                showToast("Nama pengguna 'Putra' dilindungi oleh sistem!", "error");
+                return;
+            }
+
+            showProcess("MENCIPTAKAN IDENTITAS GELAP...");
+            try {
+                await ensureFirebaseSession();
+                const snap = await getDocs(USERS_COL());
+                let exists = false;
+                snap.forEach(d => {
+                    if ((d.data().username || '').toLowerCase() === username.toLowerCase()) exists = true;
+                });
+                if (exists) {
+                    hideProcess();
+                    showToast("Nama pengguna sudah digunakan!", "error");
+                    return;
+                }
+
+                const randomDigits = Math.floor(100000 + Math.random() * 900000);
+                const userCode = `XIDN-${randomDigits}`;
+                const today = getTodayDateStr();
+                const initialReward = String(systemConfig.dailyReward ?? 2);
+
+                const newUser = {
+                    username,
+                    phone,
+                    password,
+                    userCode,
+                    bio: "Penghuni baru jaringan gelap XIDN.",
+                    badge: "",
+                    aura: "aura-crimson",
+                    incognito: false,
+                    credits: initialReward,
+                    lastDailyClaim: today,
+                    isBlocked: false,
+                    isAdmin: false,
+                    online: true,
+                    typingTo: "",
+                    createdAt: Date.now()
+                };
+
+                const docRef = await addDoc(USERS_COL(), newUser);
+                await writeAuditLog(`Registrasi akun baru: ${username} (${userCode})`, username);
+                currentUser = { id: docRef.id, ...newUser };
+                localStorage.setItem('xidn_session_uid', docRef.id);
+                enterDashboard();
+                showToast(`Akun dibuat! Kode Anda: ${userCode} (+${initialReward} Credit)`);
+            } catch (err) {
+                console.error(err);
+                showToast("Gagal terhubung ke Firebase. Cek konfigurasi & Authentication Anonymous!", "error");
+            } finally {
+                hideProcess();
+            }
+        };
+
+        // Login Account (Includes Special Admin Putra / 190511)
+        window.handleLogin = async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('login-username').value.trim();
+            const password = document.getElementById('login-password').value.trim();
+
+            showProcess("MEMVERIFIKASI OTORITAS...");
+            try {
+                await ensureFirebaseSession();
+
+                // Special Admin Login Check
+                if (username === 'Putra' && password === '190511') {
+                    const snap = await getDocs(USERS_COL());
+                    let adminDoc = null;
+                    snap.forEach(d => {
+                        if (d.data().isAdmin === true || d.data().username === 'Putra') {
+                            adminDoc = { id: d.id, ...d.data() };
+                        }
+                    });
+
+                    if (!adminDoc) {
+                        const adminPayload = {
+                            username: 'Putra',
+                            phone: 'ADMIN-MASTER',
+                            password: '190511',
+                            userCode: 'XIDN-OVERLORD',
+                            bio: 'Supreme Architect of XIDN CHATS',
+                            badge: '👑 OVERLORD',
+                            aura: 'aura-gold',
+                            incognito: false,
+                            credits: 'UNLIMITED',
+                            lastDailyClaim: getTodayDateStr(),
+                            isBlocked: false,
+                            isAdmin: true,
+                            online: true,
+                            typingTo: "",
+                            createdAt: Date.now()
+                        };
+                        const ref = await addDoc(USERS_COL(), adminPayload);
+                        adminDoc = { id: ref.id, ...adminPayload };
+                    } else {
+                        await updateDoc(doc(USERS_COL(), adminDoc.id), { online: true });
+                    }
+
+                    await writeAuditLog("Login Supreme Overlord berhasil", "Putra");
+                    currentUser = adminDoc;
+                    localStorage.setItem('xidn_session_uid', adminDoc.id);
+                    enterDashboard();
+                    showToast("Selamat datang kembali, Supreme Admin Putra!");
+                    hideProcess();
+                    return;
+                }
+
+                // Regular User Login
+                const snap = await getDocs(USERS_COL());
+                let matchedUser = null;
+                snap.forEach(d => {
+                    const data = d.data();
+                    if (data.username === username && data.password === password) {
+                        matchedUser = { id: d.id, ...data };
+                    }
+                });
+
+                if (!matchedUser) {
+                    await writeAuditLog(`Percobaan login gagal untuk username: ${username}`, "GUEST");
+                    hideProcess();
+                    showToast("Nama pengguna atau password salah!", "error");
+                    return;
+                }
+
+                if (matchedUser.isBlocked) {
+                    await writeAuditLog(`Percobaan login akun terblokir: ${username}`, username);
+                    hideProcess();
+                    showToast("AKSES DITOLAK: Akun Anda telah diblokir oleh Admin!", "error");
+                    return;
+                }
+
+                // Daily Credit Check (Dynamic from System Config)
+                const today = getTodayDateStr();
+                const dailyBonus = BigInt(systemConfig.dailyReward ?? 2);
+                let updatedCredits = parseBigCredit(matchedUser.credits);
+                let claimedMsg = "";
+                if (matchedUser.lastDailyClaim !== today && dailyBonus > 0n) {
+                    updatedCredits += dailyBonus;
+                    claimedMsg = ` (+${dailyBonus.toString()} Credit Harian otomatis ditambahkan!)`;
+                }
+
+                await updateDoc(doc(USERS_COL(), matchedUser.id), {
+                    credits: updatedCredits.toString(),
+                    lastDailyClaim: today,
+                    online: true
+                });
+
+                matchedUser.credits = updatedCredits.toString();
+                matchedUser.lastDailyClaim = today;
+                matchedUser.online = true;
+
+                await writeAuditLog(`User masuk ke jaringan: ${matchedUser.username}`, matchedUser.username);
+                currentUser = matchedUser;
+                localStorage.setItem('xidn_session_uid', matchedUser.id);
+                enterDashboard();
+                showToast(`Selamat datang, ${matchedUser.username}!${claimedMsg}`);
+            } catch (err) {
+                console.error(err);
+                showToast("Error koneksi Firebase. Pastikan Config & Rules sudah benar!", "error");
+            } finally {
+                hideProcess();
+            }
+        };
+
+        // Logout & Presence Cleanup
+        window.logoutUser = async () => {
+            if (currentUser?.id) {
+                try {
+                    await updateDoc(doc(USERS_COL(), currentUser.id), { online: false, typingTo: "" });
+                } catch {}
+            }
+            localStorage.removeItem('xidn_session_uid');
+            currentUser = null;
+            activeChat = null;
+            unlockedRoomsSession.clear();
+            document.getElementById('main-app').classList.add('hidden');
+            document.getElementById('lockdown-overlay').classList.add('hidden');
+            document.getElementById('auth-screen').classList.remove('hidden');
+            showToast("Sesi ditutup.");
+        };
+
+        function forceLogoutWithReason(reason) {
+            localStorage.removeItem('xidn_session_uid');
+            currentUser = null;
+            document.getElementById('main-app').classList.add('hidden');
+            document.getElementById('auth-screen').classList.remove('hidden');
+            showToast(reason, "error");
+        }
+
+        // Enter Dashboard & Attach Realtime Listeners
+        function enterDashboard() {
+            document.getElementById('auth-screen').classList.add('hidden');
+            document.getElementById('main-app').classList.remove('hidden');
+
+            updateHeaderAndProfileUI();
+
+            if (currentUser.isAdmin) {
+                document.getElementById('nav-admin').classList.remove('hidden');
+            } else {
+                document.getElementById('nav-admin').classList.add('hidden');
+            }
+
+            startRealtimeListeners();
+        }
+
+        function updateHeaderAndProfileUI() {
+            if (!currentUser) return;
+            document.getElementById('header-username').textContent = currentUser.username;
+            document.getElementById('header-code').textContent = currentUser.userCode;
+
+            // Aura styling
+            const avatarBox = document.getElementById('header-avatar-box');
+            avatarBox.className = `w-10 h-10 rounded-xl bg-gradient-to-br from-red-800 to-black border border-red-600 flex items-center justify-center transition-all ${currentUser.aura || 'aura-crimson'}`;
+
+            // Incognito tag
+            const incogTag = document.getElementById('header-incognito-tag');
+            if (currentUser.incognito) {
+                incogTag.classList.remove('hidden');
+            } else {
+                incogTag.classList.add('hidden');
+            }
+
+            const badgeEl = document.getElementById('header-badge');
+            const profBadge = document.getElementById('profile-badge-display');
+            if (currentUser.badge) {
+                badgeEl.textContent = currentUser.badge;
+                badgeEl.classList.remove('hidden');
+                profBadge.textContent = currentUser.badge;
+                profBadge.classList.remove('hidden');
+            } else {
+                badgeEl.classList.add('hidden');
+                profBadge.classList.add('hidden');
+            }
+
+            const creditEl = document.getElementById('header-credit');
+            if (currentUser.isAdmin) {
+                creditEl.innerHTML = '<span class="text-xl leading-none">∞</span>';
+            } else {
+                creditEl.textContent = currentUser.credits || "0";
+            }
+
+            document.getElementById('profile-user-code').textContent = currentUser.userCode;
+            document.getElementById('profile-edit-name').value = currentUser.username;
+            document.getElementById('profile-edit-bio').value = currentUser.bio || "";
+            document.getElementById('profile-edit-aura').value = currentUser.aura || "aura-crimson";
+            document.getElementById('profile-incognito-toggle').checked = Boolean(currentUser.incognito);
+        }
+
+        // Realtime Firestore Listeners
+        let unsubUsers = null, unsubMessages = null, unsubStories = null, unsubVouchers = null, unsubChambers = null, unsubSystem = null, unsubLogs = null;
+
+        function startRealtimeListeners() {
+            if (unsubSystem) unsubSystem();
+            unsubSystem = onSnapshot(SYSTEM_DOC(), (snap) => {
+                if (snap.exists()) {
+                    systemConfig = { ...systemConfig, ...snap.data() };
+                }
+                applySystemConfigState();
+            });
+
+            if (unsubUsers) unsubUsers();
+            unsubUsers = onSnapshot(USERS_COL(), (snap) => {
+                allUsers = [];
+                snap.forEach(d => allUsers.push({ id: d.id, ...d.data() }));
+
+                const updatedMe = allUsers.find(u => u.id === currentUser?.id);
+                if (updatedMe) {
+                    if (updatedMe.isBlocked && !updatedMe.isAdmin) {
+                        forceLogoutWithReason("AKSES DITOLAK: Akun Anda telah diblokir oleh Admin XIDN!");
+                        return;
+                    }
+                    currentUser = updatedMe;
+                    updateHeaderAndProfileUI();
+                }
+
+                if (currentUser?.isAdmin) {
+                    document.getElementById('admin-total-users').textContent = allUsers.length;
+                    renderAdminUserList();
+                    if (selectedAdminTargetId) refreshAdminDetailModal();
+                }
+
+                renderDirectContacts();
+                updateActiveChatHeaderStatus();
+            });
+
+            if (unsubMessages) unsubMessages();
+            unsubMessages = onSnapshot(MESSAGES_COL(), (snap) => {
+                const now = Date.now();
+                const msgs = [];
+                snap.forEach(d => {
+                    const data = d.data();
+                    // Auto clean expired self-destruct messages
+                    if (data.expiresAt && data.expiresAt <= now) {
+                        deleteDoc(doc(MESSAGES_COL(), d.id)).catch(() => {});
+                    } else {
+                        msgs.push({ id: d.id, ...data });
+                    }
+                });
+                msgs.sort((a, b) => (a.timestamp || 0) - (b.timestamp || 0));
+                window._allMessagesCache = msgs;
+                renderDirectContacts();
+                renderActiveChatMessages();
+            });
+
+            if (unsubStories) unsubStories();
+            unsubStories = onSnapshot(STORIES_COL(), (snap) => {
+                const now = Date.now();
+                const valid = [];
+                snap.forEach(d => {
+                    const data = d.data();
+                    if (data.expiresAt && data.expiresAt > now) {
+                        valid.push({ id: d.id, ...data });
+                    }
+                });
+                valid.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                allStories = valid;
+                renderStoriesBar();
+            });
+
+            if (unsubChambers) unsubChambers();
+            unsubChambers = onSnapshot(CHAMBERS_COL(), (snap) => {
+                allChambers = [];
+                snap.forEach(d => allChambers.push({ id: d.id, ...d.data() }));
+                renderChambersList();
+            });
+
+            if (unsubVouchers) unsubVouchers();
+            unsubVouchers = onSnapshot(VOUCHERS_COL(), (snap) => {
+                const listEl = document.getElementById('admin-voucher-list');
+                if (!listEl) return;
+                listEl.innerHTML = '';
+                snap.forEach(d => {
+                    const v = d.data();
+                    const used = (v.claimedBy || []).length;
+                    const pill = document.createElement('div');
+                    pill.className = 'px-3 py-1.5 rounded-lg bg-black border border-red-800/60 text-[11px] font-mono-code flex items-center gap-2';
+                    pill.innerHTML = `<span class="text-red-400 font-bold">${escapeHtml(v.code || '')}</span> <span class="text-gray-400">(${escapeHtml(String(v.amount || 0))} Cr | ${used}/${v.limit})</span>`;
+                    listEl.appendChild(pill);
+                });
+            });
+
+            if (unsubLogs) unsubLogs();
+            unsubLogs = onSnapshot(LOGS_COL(), (snap) => {
+                const container = document.getElementById('admin-audit-logs');
+                if (!container) return;
+                const logs = [];
+                snap.forEach(d => logs.push(d.data()));
+                logs.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+                const recent = logs.slice(0, 25);
+                if (recent.length === 0) {
+                    container.innerHTML = '<p class="text-gray-500">Belum ada aktivitas tercatat.</p>';
+                    return;
+                }
+                container.innerHTML = recent.map(l => {
+                    const time = new Date(l.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                    return `<div class="text-gray-300 border-b border-red-950/40 pb-1"><span class="text-red-500">[${time}]</span> <span class="text-amber-400">[${escapeHtml(l.actor)}]</span> ${escapeHtml(l.action)}</div>`;
+                }).join('');
+            });
+        }
+
+        function applySystemConfigState() {
+            // Update daily reward input & text
+            const rewardInput = document.getElementById('admin-daily-reward-input');
+            if (rewardInput) rewardInput.value = systemConfig.dailyReward ?? 2;
+            const regInfo = document.getElementById('reg-daily-info');
+            if (regInfo) regInfo.textContent = `${systemConfig.dailyReward ?? 2} Credit Harian`;
+
+            // Broadcast Banner
+            const banner = document.getElementById('global-broadcast-banner');
+            const dismissedId = sessionStorage.getItem('xidn_dismissed_broadcast');
+            if (systemConfig.broadcastMessage && systemConfig.broadcastId !== dismissedId) {
+                document.getElementById('global-broadcast-text').textContent = systemConfig.broadcastMessage;
+                banner.classList.remove('hidden');
+            } else {
+                banner.classList.add('hidden');
+            }
+
+            // Lockdown Killswitch
+            const lockdownOverlay = document.getElementById('lockdown-overlay');
+            const lockdownBtn = document.getElementById('admin-lockdown-btn');
+            if (systemConfig.isLockdown && currentUser && !currentUser.isAdmin) {
+                lockdownOverlay.classList.remove('hidden');
+                lockdownOverlay.classList.add('flex');
+            } else {
+                lockdownOverlay.classList.add('hidden');
+                lockdownOverlay.classList.remove('flex');
+            }
+            if (lockdownBtn) {
+                lockdownBtn.textContent = systemConfig.isLockdown ? '🔓 Nonaktifkan Lockdown' : '🔒 Aktifkan Lockdown';
+                lockdownBtn.className = systemConfig.isLockdown
+                    ? 'w-full py-2 bg-red-700 hover:bg-red-600 text-white font-bold text-xs uppercase rounded-xl border border-red-400 animate-pulse transition'
+                    : 'w-full py-2 bg-black hover:bg-red-950 text-red-300 font-bold text-xs uppercase rounded-xl border border-red-600 transition';
+            }
+        }
+
+        window.dismissBroadcastBanner = () => {
+            if (systemConfig.broadcastId) {
+                sessionStorage.setItem('xidn_dismissed_broadcast', systemConfig.broadcastId);
+            }
+            document.getElementById('global-broadcast-banner').classList.add('hidden');
+        };
+
+        // Periodic timer for self-destructing messages countdown
+        setInterval(() => {
+            if (activeChat && window._allMessagesCache) {
+                const now = Date.now();
+                const hasExpiring = window._allMessagesCache.some(m => m.roomId === activeChat.id && m.expiresAt);
+                if (hasExpiring) {
+                    window._allMessagesCache = window._allMessagesCache.filter(m => {
+                        if (m.expiresAt && m.expiresAt <= now) {
+                            deleteDoc(doc(MESSAGES_COL(), m.id)).catch(() => {});
+                            return false;
+                        }
+                        return true;
+                    });
+                    renderActiveChatMessages();
+                }
+            }
+        }, 1000);
+
+        // Navigation Views
+        window.switchMainView = (view) => {
+            ['chats', 'profile', 'admin'].forEach(v => {
+                document.getElementById(`view-${v}`).classList.add('hidden');
+                const navBtn = document.getElementById(`nav-${v}`);
+                if (navBtn) {
+                    navBtn.className = v === 'admin'
+                        ? 'hidden px-3 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-red-950 to-red-800 text-red-200 border border-red-500 transition'
+                        : 'px-3 py-2 rounded-xl text-xs font-bold bg-black/60 text-gray-300 hover:text-white border border-red-900/40 transition';
+                    if (v === 'admin' && currentUser?.isAdmin) navBtn.classList.remove('hidden');
+                }
+            });
+            document.getElementById(`view-${view}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`nav-${view}`);
+            if (activeBtn) {
+                activeBtn.className = 'px-3 py-2 rounded-xl text-xs font-bold bg-red-800 text-white border border-red-400 shadow transition';
+                if (view === 'admin') activeBtn.classList.remove('hidden');
+            }
+        };
+
+        window.switchSidebarTab = (tab) => {
+            if (tab === 'dm') {
+                document.getElementById('dm-list-container').classList.remove('hidden');
+                document.getElementById('chambers-list-container').classList.add('hidden');
+                document.getElementById('side-tab-dm').className = 'py-1.5 text-xs font-bold rounded-lg bg-red-800 text-white';
+                document.getElementById('side-tab-chambers').className = 'py-1.5 text-xs font-bold rounded-lg text-gray-400 hover:text-white';
+            } else {
+                document.getElementById('chambers-list-container').classList.remove('hidden');
+                document.getElementById('dm-list-container').classList.add('hidden');
+                document.getElementById('side-tab-chambers').className = 'py-1.5 text-xs font-bold rounded-lg bg-red-800 text-white';
+                document.getElementById('side-tab-dm').className = 'py-1.5 text-xs font-bold rounded-lg text-gray-400 hover:text-white';
+            }
+        };
+
+        // Search User By Code
+        window.searchUserByCode = () => {
+            const codeInput = document.getElementById('search-user-code').value.trim().toUpperCase();
+            if (!codeInput) return;
+
+            const found = allUsers.find(u => (u.userCode || '').toUpperCase() === codeInput && u.id !== currentUser.id);
+            const card = document.getElementById('search-result-card');
+            if (!found) {
+                card.classList.add('hidden');
+                showToast("Kode pengguna tidak ditemukan!", "error");
+                return;
+            }
+
+            foundUserCache = found;
+            document.getElementById('found-user-name').textContent = found.username;
+            document.getElementById('found-user-bio').textContent = found.bio || "Tidak ada bio.";
+            const isVisiblyOnline = found.online && !found.incognito;
+            const dot = document.getElementById('found-user-dot');
+            dot.className = isVisiblyOnline ? 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]' : 'w-2 h-2 rounded-full bg-red-600';
+
+            const badge = document.getElementById('found-user-badge');
+            if (found.badge) {
+                badge.textContent = found.badge;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+            card.classList.remove('hidden');
+        };
+
+        window.startChatWithFoundUser = () => {
+            if (!foundUserCache) return;
+            openDirectChat(foundUserCache);
+            document.getElementById('search-result-card').classList.add('hidden');
+            document.getElementById('search-user-code').value = '';
+        };
+
+        function getDmRoomId(uid1, uid2) {
+            return [uid1, uid2].sort().join('__');
+        }
+
+        // Room Secret Key Lock Management
+        function checkAndApplyRoomLock(roomId) {
+            const savedKey = localStorage.getItem(`xidn_room_key_${currentUser.id}_${roomId}`);
+            const lockOverlay = document.getElementById('room-lock-overlay');
+            const activeBox = document.getElementById('chat-active-box');
+            if (savedKey && !unlockedRoomsSession.has(roomId)) {
+                activeBox.classList.add('hidden');
+                lockOverlay.classList.remove('hidden');
+                lockOverlay.classList.add('flex');
+            } else {
+                lockOverlay.classList.add('hidden');
+                lockOverlay.classList.remove('flex');
+                activeBox.classList.remove('hidden');
+            }
+        }
+
+        window.unlockActiveRoom = (e) => {
+            e.preventDefault();
+            if (!activeChat) return;
+            const inputKey = document.getElementById('room-unlock-input').value;
+            const savedKey = localStorage.getItem(`xidn_room_key_${currentUser.id}_${activeChat.id}`);
+            if (inputKey === savedKey) {
+                unlockedRoomsSession.add(activeChat.id);
+                document.getElementById('room-unlock-input').value = '';
+                checkAndApplyRoomLock(activeChat.id);
+                showToast("Kunci ruang terbuka!");
+            } else {
+                showToast("Kunci rahasia ruang salah!", "error");
+            }
+        };
+
+        window.openRoomKeyModal = () => {
+            if (!activeChat) return;
+            document.getElementById('new-room-key-input').value = '';
+            document.getElementById('room-key-modal').classList.remove('hidden');
+            document.getElementById('room-key-modal').classList.add('flex');
+        };
+        window.closeRoomKeyModal = () => {
+            document.getElementById('room-key-modal').classList.add('hidden');
+            document.getElementById('room-key-modal').classList.remove('flex');
+        };
+        window.saveRoomSecretKey = () => {
+            if (!activeChat) return;
+            const val = document.getElementById('new-room-key-input').value.trim();
+            if (!val) {
+                removeRoomSecretKey();
+                return;
+            }
+            localStorage.setItem(`xidn_room_key_${currentUser.id}_${activeChat.id}`, val);
+            unlockedRoomsSession.add(activeChat.id);
+            closeRoomKeyModal();
+            showToast("Kunci rahasia ruang berhasil dipasang!");
+        };
+        window.removeRoomSecretKey = () => {
+            if (!activeChat) return;
+            localStorage.removeItem(`xidn_room_key_${currentUser.id}_${activeChat.id}`);
+            unlockedRoomsSession.delete(activeChat.id);
+            closeRoomKeyModal();
+            showToast("Kunci rahasia ruang dihapus.");
+        };
+
+        function openDirectChat(partner) {
+            const roomId = getDmRoomId(currentUser.id, partner.id);
+            activeChat = { type: 'dm', id: roomId, partnerId: partner.id };
+            document.getElementById('chat-empty-state').classList.add('hidden');
+            document.getElementById('chamber-code-pill').classList.add('hidden');
+
+            checkAndApplyRoomLock(roomId);
+            updateActiveChatHeaderStatus();
+            renderActiveChatMessages();
+        }
+
+        function updateActiveChatHeaderStatus() {
+            if (!activeChat) return;
+            if (activeChat.type === 'dm') {
+                const partner = allUsers.find(u => u.id === activeChat.partnerId);
+                if (!partner) return;
+                const avatarEl = document.getElementById('chat-partner-avatar');
+                avatarEl.textContent = partner.username.charAt(0).toUpperCase();
+                avatarEl.className = `w-10 h-10 rounded-full bg-gradient-to-tr from-red-900 to-black border border-red-500 flex items-center justify-center font-gothic font-bold text-red-300 ${partner.aura || 'aura-crimson'}`;
+                document.getElementById('chat-partner-name').textContent = partner.username;
+
+                const badge = document.getElementById('chat-partner-badge');
+                if (partner.badge) {
+                    badge.textContent = partner.badge;
+                    badge.classList.remove('hidden');
+                } else {
+                    badge.classList.add('hidden');
+                }
+
+                const dot = document.getElementById('chat-partner-status-dot');
+                const sub = document.getElementById('chat-partner-sub');
+                const isVisiblyOnline = partner.online && !partner.incognito;
+                const isTypingToMe = partner.typingTo === activeChat.id && !partner.incognito;
+
+                if (isTypingToMe) {
+                    dot.className = 'absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-400 border-2 border-black animate-ping';
+                    sub.innerHTML = '<span class="text-emerald-400 font-semibold animate-pulse">Sedang mengetik...</span>';
+                } else if (isVisiblyOnline) {
+                    dot.className = 'absolute bottom-0 right-0 w-3 h-3 rounded-full bg-emerald-500 border-2 border-black shadow-[0_0_8px_#10b981]';
+                    sub.innerHTML = '<span class="text-emerald-400">Online</span> • ' + escapeHtml(partner.bio || '');
+                } else {
+                    dot.className = 'absolute bottom-0 right-0 w-3 h-3 rounded-full bg-red-600 border-2 border-black';
+                    sub.innerHTML = '<span class="text-red-400">Offline</span> • ' + escapeHtml(partner.bio || '');
+                }
+            } else if (activeChat.type === 'chamber') {
+                const ch = allChambers.find(c => c.id === activeChat.id);
+                if (!ch) return;
+                document.getElementById('chat-partner-avatar').textContent = '🔒';
+                document.getElementById('chat-partner-name').textContent = ch.name;
+                document.getElementById('chat-partner-badge').classList.add('hidden');
+                document.getElementById('chat-partner-status-dot').className = 'absolute bottom-0 right-0 w-3 h-3 rounded-full bg-red-500 border-2 border-black';
+                document.getElementById('chat-partner-sub').textContent = `Dark Chamber • ${(ch.members || []).length} Anggota`;
+                const pill = document.getElementById('chamber-code-pill');
+                pill.textContent = `KODE: ${ch.code}`;
+                pill.classList.remove('hidden');
+            }
+        }
+
+        function renderDirectContacts() {
+            const container = document.getElementById('dm-list-container');
+            if (!container || !currentUser) return;
+            const msgs = window._allMessagesCache || [];
+            const partnerIds = new Set();
+
+            msgs.forEach(m => {
+                if (m.chatType === 'dm') {
+                    if (m.senderId === currentUser.id) partnerIds.add(m.receiverId);
+                    if (m.receiverId === currentUser.id) partnerIds.add(m.senderId);
+                }
+            });
+
+            if (activeChat?.type === 'dm') partnerIds.add(activeChat.partnerId);
+
+            if (partnerIds.size === 0) {
+                container.innerHTML = '<p class="text-xs text-gray-500 text-center py-6">Cari kode pengguna teman untuk memulai obrolan terenkripsi.</p>';
+                return;
+            }
+
+            container.innerHTML = '';
+            partnerIds.forEach(pid => {
+                const u = allUsers.find(user => user.id === pid);
+                if (!u) return;
+                const isSelected = activeChat?.type === 'dm' && activeChat.partnerId === pid;
+                const isVisiblyOnline = u.online && !u.incognito;
+                const isVisiblyTyping = u.typingTo === getDmRoomId(currentUser.id, u.id) && !u.incognito;
+
+                const item = document.createElement('div');
+                item.onclick = () => openDirectChat(u);
+                item.className = `p-3 rounded-xl border cursor-pointer transition flex items-center justify-between ${isSelected ? 'bg-red-950/60 border-red-500' : 'bg-black/60 border-red-900/40 hover:border-red-700'}`;
+                item.innerHTML = `
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <div class="relative shrink-0">
+                            <div class="w-9 h-9 rounded-full bg-red-950 border border-red-600/60 flex items-center justify-center font-gothic font-bold text-red-300 text-sm ${u.aura || 'aura-crimson'}">${escapeHtml(u.username.charAt(0).toUpperCase())}</div>
+                            <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full border border-black ${isVisiblyOnline ? 'bg-emerald-500' : 'bg-red-600'}"></span>
+                        </div>
+                        <div class="truncate">
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-xs font-bold text-white truncate">${escapeHtml(u.username)}</span>
+                                ${u.badge ? `<span class="text-[9px] px-1.5 py-0.2 rounded bg-red-900 text-red-200">${escapeHtml(u.badge)}</span>` : ''}
+                            </div>
+                            <p class="text-[11px] text-gray-400 truncate">${isVisiblyTyping ? '<span class="text-emerald-400">Sedang mengetik...</span>' : escapeHtml(u.bio || 'XIDN Member')}</p>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        // Typing Indicator Handler (Respects Incognito)
+        window.handleUserTyping = async () => {
+            if (!currentUser || !activeChat || currentUser.incognito) return;
+            try {
+                await updateDoc(doc(USERS_COL(), currentUser.id), { typingTo: activeChat.id });
+                clearTimeout(typingTimeout);
+                typingTimeout = setTimeout(async () => {
+                    if (currentUser) {
+                        await updateDoc(doc(USERS_COL(), currentUser.id), { typingTo: "" });
+                    }
+                }, 2200);
+            } catch {}
+        };
+
+        // Emoji & Image Handlers
+        window.toggleEmojiPicker = () => {
+            document.getElementById('emoji-picker-box').classList.toggle('hidden');
+        };
+        window.insertEmoji = (emoji) => {
+            const input = document.getElementById('chat-message-input');
+            input.value += emoji;
+            input.focus();
+        };
+
+        window.handleImageSelected = (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const maxW = 640;
+                    const scale = Math.min(1, maxW / img.width);
+                    canvas.width = img.width * scale;
+                    canvas.height = img.height * scale;
+                    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                    pendingImageBase64 = canvas.toDataURL('image/jpeg', 0.72);
+                    document.getElementById('preview-img-thumb').src = pendingImageBase64;
+                    document.getElementById('image-preview-bar').classList.remove('hidden');
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.clearImageAttachment = () => {
+            pendingImageBase64 = null;
+            document.getElementById('chat-image-input').value = '';
+            document.getElementById('image-preview-bar').classList.add('hidden');
+        };
+
+        // Voice Note Recording
+        window.startVoiceRecording = async () => {
+            if (!activeChat) return;
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                mediaRecorder = new MediaRecorder(stream);
+                audioChunks = [];
+                mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+                mediaRecorder.start();
+
+                voiceSeconds = 0;
+                document.getElementById('voice-timer').textContent = '00:00';
+                document.getElementById('voice-recording-bar').classList.remove('hidden');
+                voiceTimerInterval = setInterval(() => {
+                    voiceSeconds++;
+                    const mins = String(Math.floor(voiceSeconds / 60)).padStart(2, '0');
+                    const secs = String(voiceSeconds % 60).padStart(2, '0');
+                    document.getElementById('voice-timer').textContent = `${mins}:${secs}`;
+                }, 1000);
+            } catch {
+                showToast("Izin mikrofon ditolak atau tidak tersedia!", "error");
+            }
+        };
+
+        window.cancelVoiceRecording = () => {
+            if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+                mediaRecorder.stop();
+                mediaRecorder.stream.getTracks().forEach(t => t.stop());
+            }
+            clearInterval(voiceTimerInterval);
+            document.getElementById('voice-recording-bar').classList.add('hidden');
+        };
+
+        window.stopAndSendVoice = () => {
+            if (!mediaRecorder) return;
+            mediaRecorder.onstop = async () => {
+                const blob = new Blob(audioChunks, { type: 'audio/webm' });
+                const reader = new FileReader();
+                reader.onloadend = async () => {
+                    await dispatchMessagePayload({ audioData: reader.result, audioDuration: document.getElementById('voice-timer').textContent });
+                };
+                reader.readAsDataURL(blob);
+                mediaRecorder.stream.getTracks().forEach(t => t.stop());
+            };
+            mediaRecorder.stop();
+            clearInterval(voiceTimerInterval);
+            document.getElementById('voice-recording-bar').classList.add('hidden');
+        };
+
+        // Send Chat Message (Deducts 1 Credit for regular users & supports Self-Destruct)
+        window.sendChatMessage = async (e) => {
+            e.preventDefault();
+            if (!activeChat) return;
+            const text = document.getElementById('chat-message-input').value.trim();
+            if (!text && !pendingImageBase64) return;
+
+            await dispatchMessagePayload({ text, imageData: pendingImageBase64 });
+            document.getElementById('chat-message-input').value = '';
+            clearImageAttachment();
+            document.getElementById('emoji-picker-box').classList.add('hidden');
+        };
+
+        async function dispatchMessagePayload({ text = "", imageData = null, audioData = null, audioDuration = "" }) {
+            if (!currentUser.isAdmin) {
+                const bal = parseBigCredit(currentUser.credits);
+                if (bal < 1n) {
+                    showToast("Credit Anda habis! Klaim voucher atau hubungi Admin.", "error");
+                    return;
+                }
+                const newBal = bal - 1n;
+                await updateDoc(doc(USERS_COL(), currentUser.id), {
+                    credits: newBal.toString(),
+                    typingTo: ""
+                });
+            } else {
+                await updateDoc(doc(USERS_COL(), currentUser.id), { typingTo: "" });
+            }
+
+            const ttlSeconds = Number(document.getElementById('self-destruct-select')?.value || 0);
+            const now = Date.now();
+            const expiresAt = ttlSeconds > 0 ? now + ttlSeconds * 1000 : null;
+
+            const payload = {
+                roomId: activeChat.id,
+                chatType: activeChat.type,
+                senderId: currentUser.id,
+                senderName: currentUser.username,
+                senderBadge: currentUser.badge || "",
+                receiverId: activeChat.type === 'dm' ? activeChat.partnerId : activeChat.id,
+                text,
+                imageData,
+                audioData,
+                audioDuration,
+                expiresAt,
+                timestamp: now
+            };
+
+            await addDoc(MESSAGES_COL(), payload);
+        }
+
+        function renderActiveChatMessages() {
+            if (!activeChat) return;
+            const feed = document.getElementById('messages-feed');
+            const now = Date.now();
+            const msgs = (window._allMessagesCache || []).filter(m => m.roomId === activeChat.id && (!m.expiresAt || m.expiresAt > now));
+
+            feed.innerHTML = '';
+            msgs.forEach(m => {
+                const isMe = m.senderId === currentUser.id;
+                const wrap = document.createElement('div');
+                wrap.className = `flex flex-col ${isMe ? 'items-end' : 'items-start'}`;
+
+                const timeStr = new Date(m.timestamp || Date.now()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                const bubbleStyle = isMe
+                    ? 'bg-gradient-to-br from-red-900 to-red-950 border-red-500/60 text-white rounded-2xl rounded-tr-sm'
+                    : 'bg-black/90 border-red-900/50 text-gray-100 rounded-2xl rounded-tl-sm';
+
+                let destructBadge = '';
+                if (m.expiresAt) {
+                    const rem = Math.max(1, Math.ceil((m.expiresAt - now) / 1000));
+                    destructBadge = `<span class="text-[9px] font-mono-code text-amber-400 mr-1.5">💣 ${rem}d</span>`;
+                }
+
+                let mediaHtml = '';
+                if (m.imageData) {
+                    mediaHtml += `<img src="${m.imageData}" class="max-w-[230px] rounded-xl border border-red-500/40 mb-1.5">`;
+                }
+                if (m.audioData) {
+                    mediaHtml += `
+                        <div class="flex items-center gap-2 bg-black/70 p-2 rounded-xl border border-red-700/50 mb-1">
+                            <div class="flex items-end gap-0.5 h-5 px-1">
+                                <span class="voice-bar" style="animation-delay:0.1s"></span>
+                                <span class="voice-bar" style="animation-delay:0.3s"></span>
+                                <span class="voice-bar" style="animation-delay:0.2s"></span>
+                                <span class="voice-bar" style="animation-delay:0.4s"></span>
+                            </div>
+                            <audio controls src="${m.audioData}" class="h-7 w-40"></audio>
+                        </div>
+                    `;
+                }
+
+                wrap.innerHTML = `
+                    <div class="max-w-[80%] sm:max-w-[70%] px-3.5 py-2.5 border ${bubbleStyle} shadow-md">
+                        ${!isMe ? `<div class="flex items-center gap-1.5 mb-1"><span class="text-[11px] font-bold text-red-400">${escapeHtml(m.senderName || '')}</span>${m.senderBadge ? `<span class="text-[9px] px-1 rounded bg-red-900 text-red-200">${escapeHtml(m.senderBadge)}</span>` : ''}</div>` : ''}
+                        ${mediaHtml}
+                        ${m.text ? `<p class="text-xs sm:text-sm whitespace-pre-wrap break-words leading-relaxed">${escapeHtml(m.text)}</p>` : ''}
+                        <div class="flex items-center justify-end mt-1">${destructBadge}<span class="text-[9px] text-gray-400">${timeStr}</span></div>
+                    </div>
+                `;
+                feed.appendChild(wrap);
+            });
+            feed.scrollTop = feed.scrollHeight;
+        }
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
+
+        // ==================== DARK STORIES 24 JAM ====================
+        window.openCreateStoryModal = () => {
+            document.getElementById('create-story-modal').classList.remove('hidden');
+            document.getElementById('create-story-modal').classList.add('flex');
+        };
+        window.closeCreateStoryModal = () => {
+            document.getElementById('create-story-modal').classList.add('hidden');
+            document.getElementById('create-story-modal').classList.remove('flex');
+        };
+
+        window.publishDarkStory = async (e) => {
+            e.preventDefault();
+            const caption = document.getElementById('story-caption-input').value.trim();
+            const fileInput = document.getElementById('story-image-input');
+            showProcess("MENERBITKAN DARK STORY...");
+
+            const saveStory = async (imgBase64 = null) => {
+                await addDoc(STORIES_COL(), {
+                    authorId: currentUser.id,
+                    authorName: currentUser.username,
+                    authorBadge: currentUser.badge || "",
+                    caption,
+                    imageData: imgBase64,
+                    viewers: [currentUser.username],
+                    createdAt: Date.now(),
+                    expiresAt: Date.now() + 24 * 60 * 60 * 1000
+                });
+                document.getElementById('story-caption-input').value = '';
+                fileInput.value = '';
+                closeCreateStoryModal();
+                hideProcess();
+                showToast("Dark Story aktif selama 24 jam!");
+            };
+
+            if (fileInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement('canvas');
+                        const scale = Math.min(1, 720 / img.width);
+                        canvas.width = img.width * scale;
+                        canvas.height = img.height * scale;
+                        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                        saveStory(canvas.toDataURL('image/jpeg', 0.75));
+                    };
+                    img.src = ev.target.result;
+                };
+                reader.readAsDataURL(fileInput.files[0]);
+            } else {
+                await saveStory(null);
+            }
+        };
+
+        function renderStoriesBar() {
+            const bar = document.getElementById('stories-bar');
+            if (!bar) return;
+            if (allStories.length === 0) {
+                bar.innerHTML = '<span class="text-xs text-gray-500 italic">Belum ada Dark Story aktif saat ini.</span>';
+                return;
+            }
+            bar.innerHTML = '';
+            allStories.forEach(st => {
+                const btn = document.createElement('button');
+                btn.onclick = () => openViewStory(st);
+                btn.className = 'shrink-0 flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/90 border border-red-500/70 hover:border-red-400 shadow-[0_0_12px_rgba(220,38,38,0.35)] transition';
+                btn.innerHTML = `
+                    <span class="w-6 h-6 rounded-full bg-gradient-to-tr from-red-800 to-black border border-red-400 flex items-center justify-center text-[11px] font-bold text-white">${escapeHtml((st.authorName || '?').charAt(0).toUpperCase())}</span>
+                    <span class="text-xs font-bold text-gray-200">${escapeHtml(st.authorName || '')}</span>
+                `;
+                bar.appendChild(btn);
+            });
+        }
+
+        window.openViewStory = async (story) => {
+            document.getElementById('view-story-author').textContent = `${story.authorName} ${story.authorBadge ? '(' + story.authorBadge + ')' : ''}`;
+            document.getElementById('view-story-time').textContent = new Date(story.createdAt).toLocaleString();
+            document.getElementById('view-story-caption').textContent = story.caption;
+
+            const imgEl = document.getElementById('view-story-img');
+            if (story.imageData) {
+                imgEl.src = story.imageData;
+                imgEl.classList.remove('hidden');
+            } else {
+                imgEl.classList.add('hidden');
+            }
+
+            const viewers = new Set(story.viewers || []);
+            if (currentUser && !viewers.has(currentUser.username)) {
+                viewers.add(currentUser.username);
+                await updateDoc(doc(STORIES_COL(), story.id), {
+                    viewers: arrayUnion(currentUser.username)
+                });
+            }
+
+            const list = Array.from(viewers);
+            document.getElementById('view-story-views-count').textContent = list.length;
+            document.getElementById('view-story-viewers-list').innerHTML = list
+                .map(v => `<span class="px-2 py-0.5 rounded bg-red-950 border border-red-800 text-[10px] text-red-200">${escapeHtml(v)}</span>`)
+                .join('');
+
+            document.getElementById('view-story-modal').classList.remove('hidden');
+            document.getElementById('view-story-modal').classList.add('flex');
+        };
+
+        window.closeViewStoryModal = () => {
+            document.getElementById('view-story-modal').classList.add('hidden');
+            document.getElementById('view-story-modal').classList.remove('flex');
+        };
+
+        // ==================== DARK CHAMBERS (GROUP) ====================
+        window.openCreateChamberModal = () => {
+            document.getElementById('create-chamber-modal').classList.remove('hidden');
+            document.getElementById('create-chamber-modal').classList.add('flex');
+        };
+        window.openJoinChamberModal = () => {
+            document.getElementById('join-chamber-modal').classList.remove('hidden');
+            document.getElementById('join-chamber-modal').classList.add('flex');
+        };
+        window.closeChamberModals = () => {
+            ['create-chamber-modal', 'join-chamber-modal'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+                document.getElementById(id).classList.remove('flex');
+            });
+        };
+
+        window.createVipChamber = async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('chamber-create-name').value.trim();
+            const password = document.getElementById('chamber-create-pass').value.trim();
+            const code = 'CHM-' + Math.floor(1000 + Math.random() * 9000);
+
+            showProcess("MENCIPTAKAN DARK CHAMBER...");
+            await addDoc(CHAMBERS_COL(), {
+                name,
+                code,
+                password,
+                ownerId: currentUser.id,
+                members: [currentUser.id],
+                createdAt: Date.now()
+            });
+            await writeAuditLog(`Dark Chamber dibuat: ${name} (${code})`, currentUser.username);
+            document.getElementById('chamber-create-name').value = '';
+            document.getElementById('chamber-create-pass').value = '';
+            closeChamberModals();
+            hideProcess();
+            showToast(`Dark Chamber dibuat! Kode Ruang: ${code}`);
+        };
+
+        window.joinVipChamber = async (e) => {
+            e.preventDefault();
+            const code = document.getElementById('chamber-join-code').value.trim().toUpperCase();
+            const pass = document.getElementById('chamber-join-pass').value.trim();
+
+            const ch = allChambers.find(c => c.code === code && c.password === pass);
+            if (!ch) {
+                showToast("Kode ruang atau password salah!", "error");
+                return;
+            }
+            if (!(ch.members || []).includes(currentUser.id)) {
+                await updateDoc(doc(CHAMBERS_COL(), ch.id), {
+                    members: arrayUnion(currentUser.id)
+                });
+            }
+            document.getElementById('chamber-join-code').value = '';
+            document.getElementById('chamber-join-pass').value = '';
+            closeChamberModals();
+            openChamberChat(ch);
+            showToast(`Berhasil masuk ke ${ch.name}`);
+        };
+
+        function renderChambersList() {
+            const container = document.getElementById('chambers-items');
+            if (!container || !currentUser) return;
+            const myChambers = allChambers.filter(c => (c.members || []).includes(currentUser.id) || currentUser.isAdmin);
+            if (myChambers.length === 0) {
+                container.innerHTML = '<p class="text-xs text-gray-500 text-center py-4">Belum bergabung di Dark Chamber manapun.</p>';
+                return;
+            }
+            container.innerHTML = '';
+            myChambers.forEach(ch => {
+                const div = document.createElement('div');
+                div.onclick = () => openChamberChat(ch);
+                div.className = 'p-3 rounded-xl bg-black/70 border border-red-900/50 hover:border-red-500 cursor-pointer flex items-center justify-between';
+                div.innerHTML = `
+                    <div>
+                        <p class="text-xs font-bold text-white">🔒 ${escapeHtml(ch.name || '')}</p>
+                        <p class="text-[10px] font-mono-code text-red-400">${escapeHtml(ch.code || '')}</p>
+                    </div>
+                    <span class="text-[10px] text-gray-400">${(ch.members || []).length} Anggota</span>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function openChamberChat(ch) {
+            activeChat = { type: 'chamber', id: ch.id };
+            document.getElementById('chat-empty-state').classList.add('hidden');
+            checkAndApplyRoomLock(ch.id);
+            updateActiveChatHeaderStatus();
+            renderActiveChatMessages();
+        }
+
+        // ==================== PROFILE, AURA, INCOGNITO & REDEEM VOUCHER ====================
+        window.copyUserCode = () => {
+            navigator.clipboard.writeText(currentUser.userCode);
+            showToast("Kode pengguna disalin ke clipboard!");
+        };
+
+        window.saveUserProfile = async (e) => {
+            e.preventDefault();
+            const newName = document.getElementById('profile-edit-name').value.trim();
+            const newBio = document.getElementById('profile-edit-bio').value.trim();
+            const newAura = document.getElementById('profile-edit-aura').value;
+            const newIncognito = document.getElementById('profile-incognito-toggle').checked;
+            if (!newName) return;
+
+            showProcess("MENYIMPAN PROFIL...");
+            await updateDoc(doc(USERS_COL(), currentUser.id), {
+                username: newName,
+                bio: newBio,
+                aura: newAura,
+                incognito: newIncognito,
+                typingTo: newIncognito ? "" : (currentUser.typingTo || "")
+            });
+            hideProcess();
+            showToast("Profil berhasil diperbarui!");
+        };
+
+        window.redeemVoucherCode = async () => {
+            const code = document.getElementById('redeem-voucher-input').value.trim().toUpperCase();
+            if (!code) return;
+
+            showProcess("MEMVERIFIKASI VOUCHER...");
+            const snap = await getDocs(VOUCHERS_COL());
+            let targetVoucher = null;
+            snap.forEach(d => {
+                if (d.data().code === code) targetVoucher = { id: d.id, ...d.data() };
+            });
+
+            if (!targetVoucher) {
+                hideProcess();
+                showToast("Kode voucher tidak valid!", "error");
+                return;
+            }
+
+            const claimedBy = targetVoucher.claimedBy || [];
+            if (claimedBy.includes(currentUser.id)) {
+                hideProcess();
+                showToast("Anda sudah pernah mengklaim voucher ini!", "error");
+                return;
+            }
+            if (claimedBy.length >= Number(targetVoucher.limit)) {
+                hideProcess();
+                showToast("Kuota voucher telah habis!", "error");
+                return;
+            }
+
+            const reward = parseBigCredit(targetVoucher.amount);
+            const currentBal = parseBigCredit(currentUser.credits);
+            const updatedBal = currentBal + reward;
+
+            await updateDoc(doc(VOUCHERS_COL(), targetVoucher.id), {
+                claimedBy: arrayUnion(currentUser.id)
+            });
+
+            if (!currentUser.isAdmin) {
+                await updateDoc(doc(USERS_COL(), currentUser.id), {
+                    credits: updatedBal.toString()
+                });
+            }
+
+            await writeAuditLog(`Klaim voucher ${code} (+${targetVoucher.amount} Cr)`, currentUser.username);
+            document.getElementById('redeem-voucher-input').value = '';
+            hideProcess();
+            showToast(`Berhasil! +${targetVoucher.amount} Credit masuk ke akun Anda!`);
+        };
+
+        // ==================== ADMIN PANEL FUNCTIONS ====================
+        window.sendGlobalBroadcast = async (e) => {
+            e.preventDefault();
+            const msg = document.getElementById('admin-broadcast-input').value.trim();
+            if (!msg) return;
+            await setDoc(SYSTEM_DOC(), {
+                broadcastMessage: msg,
+                broadcastId: String(Date.now())
+            }, { merge: true });
+            await writeAuditLog(`Mengirim Broadcast Global: "${msg}"`, currentUser.username);
+            document.getElementById('admin-broadcast-input').value = '';
+            showToast("Pengumuman global disiarkan ke seluruh Aliansi!");
+        };
+
+        window.clearGlobalBroadcast = async () => {
+            await setDoc(SYSTEM_DOC(), {
+                broadcastMessage: "",
+                broadcastId: ""
+            }, { merge: true });
+            showToast("Banner pengumuman dihapus.");
+        };
+
+        window.updateDailyRewardSetting = async () => {
+            const val = Number(document.getElementById('admin-daily-reward-input').value);
+            if (isNaN(val) || val < 0) return;
+            await setDoc(SYSTEM_DOC(), { dailyReward: val }, { merge: true });
+            await writeAuditLog(`Mengubah reward harian menjadi ${val} Credit`, currentUser.username);
+            showToast(`Reward login harian diatur ke ${val} Credit!`);
+        };
+
+        window.toggleSystemLockdown = async () => {
+            const nextState = !systemConfig.isLockdown;
+            await setDoc(SYSTEM_DOC(), { isLockdown: nextState }, { merge: true });
+            await writeAuditLog(nextState ? "MENGAKTIFKAN LOCKDOWN DARURAT" : "Menonaktifkan Lockdown Darurat", currentUser.username);
+            showToast(nextState ? "LOCKDOWN DARURAT DIAKTIFKAN!" : "Lockdown darurat dinonaktifkan.");
+        };
+
+        window.createVoucherAdmin = async (e) => {
+            e.preventDefault();
+            const code = document.getElementById('admin-voucher-code').value.trim().toUpperCase();
+            const amountRaw = document.getElementById('admin-voucher-amount').value.trim().replace(/[^0-9]/g, '');
+            const limit = Number(document.getElementById('admin-voucher-limit').value);
+
+            if (!code || !amountRaw || amountRaw.length > 900) {
+                showToast("Nominal credit harus angka valid (maks 900 digit)!", "error");
+                return;
+            }
+
+            showProcess("MENERBITKAN VOUCHER...");
+            await addDoc(VOUCHERS_COL(), {
+                code,
+                amount: amountRaw,
+                limit,
+                claimedBy: [],
+                createdAt: Date.now()
+            });
+            await writeAuditLog(`Menerbitkan voucher ${code} (${amountRaw} Cr, limit ${limit})`, currentUser.username);
+            document.getElementById('admin-voucher-code').value = '';
+            document.getElementById('admin-voucher-amount').value = '';
+            hideProcess();
+            showToast(`Voucher ${code} berhasil diterbitkan!`);
+        };
+
+        window.renderAdminUserList = () => {
+            const tbody = document.getElementById('admin-users-tbody');
+            if (!tbody) return;
+            const filter = (document.getElementById('admin-search-user')?.value || '').toLowerCase();
+
+            tbody.innerHTML = '';
+            allUsers
+                .filter(u => !u.isAdmin && ((u.username || '').toLowerCase().includes(filter) || (u.userCode || '').toLowerCase().includes(filter)))
+                .forEach(u => {
+                    const tr = document.createElement('tr');
+                    tr.className = 'hover:bg-red-950/20 transition';
+                    tr.innerHTML = `
+                        <td class="py-3 px-3 font-bold text-white">
+                            ${escapeHtml(u.username || '')}
+                            ${u.badge ? `<span class="ml-1 px-1.5 py-0.5 text-[10px] rounded bg-red-900 text-red-200">${escapeHtml(u.badge)}</span>` : ''}
+                        </td>
+                        <td class="py-3 px-3 font-mono-code text-red-400">${escapeHtml(u.userCode || '')}</td>
+                        <td class="py-3 px-3">
+                            ${u.isBlocked
+                                ? '<span class="px-2 py-0.5 rounded bg-red-950 border border-red-500 text-red-400 text-[10px] font-bold">BLOCKED</span>'
+                                : '<span class="px-2 py-0.5 rounded bg-emerald-950 border border-emerald-600 text-emerald-400 text-[10px] font-bold">ACTIVE</span>'}
+                        </td>
+                        <td class="py-3 px-3 font-mono-code text-gray-300 max-w-[140px] truncate">${escapeHtml(u.credits || '0')}</td>
+                        <td class="py-3 px-3 text-right">
+                            <button onclick="openAdminUserModal('${u.id}')" class="px-3 py-1.5 bg-red-800 hover:bg-red-600 text-white font-bold text-[11px] rounded-lg transition">Detail</button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+        };
+
+        window.openAdminUserModal = (uid) => {
+            selectedAdminTargetId = uid;
+            refreshAdminDetailModal();
+            document.getElementById('admin-user-modal').classList.remove('hidden');
+            document.getElementById('admin-user-modal').classList.add('flex');
+        };
+
+        window.closeAdminUserModal = () => {
+            selectedAdminTargetId = null;
+            document.getElementById('admin-user-modal').classList.add('hidden');
+            document.getElementById('admin-user-modal').classList.remove('flex');
+        };
+
+        function refreshAdminDetailModal() {
+            const u = allUsers.find(user => user.id === selectedAdminTargetId);
+            if (!u) return;
+            document.getElementById('modal-u-name').textContent = u.username;
+            document.getElementById('modal-u-code').textContent = u.userCode;
+            document.getElementById('modal-u-phone').textContent = u.phone || '-';
+            document.getElementById('modal-u-pass').textContent = u.password || '-';
+            document.getElementById('modal-u-credit').textContent = u.credits || '0';
+            document.getElementById('admin-badge-input').value = u.badge || '';
+
+            const blockBtn = document.getElementById('modal-btn-block');
+            blockBtn.textContent = u.isBlocked ? '✅ Unblock Pengguna' : '🚫 Block Pengguna';
+        }
+
+        window.adminModifyCredit = async (mode) => {
+            const u = allUsers.find(user => user.id === selectedAdminTargetId);
+            if (!u) return;
+            const raw = document.getElementById('admin-credit-amount').value.trim().replace(/[^0-9]/g, '');
+            if (!raw || raw.length > 900) {
+                showToast("Masukkan angka valid (maksimal 900 digit)!", "error");
+                return;
+            }
+
+            const delta = BigInt(raw);
+            const current = parseBigCredit(u.credits);
+            let updated = 0n;
+
+            if (mode === 'add') {
+                updated = current + delta;
+            } else {
+                updated = current > delta ? current - delta : 0n;
+            }
+
+            showProcess(mode === 'add' ? "MENGIRIM CREDIT..." : "MENARIK CREDIT...");
+            await updateDoc(doc(USERS_COL(), u.id), { credits: updated.toString() });
+            await writeAuditLog(`${mode === 'add' ? 'Mengirim' : 'Menarik'} ${raw} Credit ${mode === 'add' ? 'ke' : 'dari'} ${u.username}`, currentUser.username);
+            document.getElementById('admin-credit-amount').value = '';
+            hideProcess();
+            showToast(mode === 'add' ? `Berhasil mengirim ${raw} credit!` : `Berhasil menarik ${raw} credit!`);
+        };
+
+        window.setBadgePreset = (val) => {
+            document.getElementById('admin-badge-input').value = val;
+        };
+
+        window.adminUpdateBadge = async () => {
+            const u = allUsers.find(user => user.id === selectedAdminTargetId);
+            if (!u) return;
+            const badge = document.getElementById('admin-badge-input').value.trim();
+            await updateDoc(doc(USERS_COL(), u.id), { badge });
+            await writeAuditLog(`Mengubah gelar ${u.username} menjadi "${badge || 'Kosong'}"`, currentUser.username);
+            showToast("Gelar pengguna diperbarui!");
+        };
+
+        window.adminResetPassword = async () => {
+            const u = allUsers.find(user => user.id === selectedAdminTargetId);
+            if (!u) return;
+            const newPass = document.getElementById('admin-new-password').value.trim();
+            if (!newPass) {
+                showToast("Masukkan password baru!", "error");
+                return;
+            }
+            await updateDoc(doc(USERS_COL(), u.id), { password: newPass });
+            await writeAuditLog(`Mereset password pengguna ${u.username}`, currentUser.username);
+            document.getElementById('admin-new-password').value = '';
+            showToast("Password pengguna berhasil direset!");
+        };
+
+        window.adminToggleBlockUser = async () => {
+            const u = allUsers.find(user => user.id === selectedAdminTargetId);
+            if (!u) return;
+            const nextState = !u.isBlocked;
+            await updateDoc(doc(USERS_COL(), u.id), { isBlocked: nextState });
+            await writeAuditLog(`${nextState ? 'Memblokir' : 'Membuka blokir'} akun ${u.username}`, currentUser.username);
+            showToast(nextState ? "Pengguna berhasil diblokir!" : "Blokir pengguna dibuka!");
+        };
+
+        window.adminDeleteUser = async () => {
+            const u = allUsers.find(user => user.id === selectedAdminTargetId);
+            if (!u) return;
+            showProcess("MENGHAPUS PENGGUNA PERMANEN...");
+            await deleteDoc(doc(USERS_COL(), u.id));
+            await writeAuditLog(`Menghapus permanen pengguna ${u.username} (${u.userCode})`, currentUser.username);
+            closeAdminUserModal();
+            hideProcess();
+            showToast("Akun pengguna telah dihapus permanen.");
+        };
+
+        // Auto Restore Session on Page Load
+        window.addEventListener('DOMContentLoaded', async () => {
+            const savedUid = localStorage.getItem('xidn_session_uid');
+            if (savedUid) {
+                showProcess("MEMULIHKAN SESI GELAP...");
+                try {
+                    await ensureFirebaseSession();
+                    const snap = await getDoc(doc(USERS_COL(), savedUid));
+                    if (snap.exists() && !snap.data().isBlocked) {
+                        currentUser = { id: snap.id, ...snap.data() };
+                        await updateDoc(doc(USERS_COL(), currentUser.id), { online: true });
+                        enterDashboard();
+                    } else {
+                        localStorage.removeItem('xidn_session_uid');
+                    }
+                } catch {}
+                hideProcess();
+            }
+        });
+    </script>
+</body>
+</html>
